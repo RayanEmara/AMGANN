@@ -1,0 +1,341 @@
+{
+  "train": [
+    {
+      "cells": 48,
+      "dt": 0.00010416666666666667,
+      "steps": 8,
+      "viscosity": 0.01,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0
+    },
+    {
+      "cells": 48,
+      "dt": 0.00010416666666666667,
+      "steps": 40,
+      "viscosity": 0.25,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0
+    },
+    {
+      "cells": 48,
+      "dt": 0.00010416666666666667,
+      "steps": 8,
+      "viscosity": 0.25,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 1.0
+    },
+    {
+      "cells": 48,
+      "dt": 0.00010416666666666667,
+      "steps": 40,
+      "viscosity": 0.01,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 1.0
+    },
+    {
+      "cells": 48,
+      "dt": 0.00010416666666666667,
+      "steps": 8,
+      "viscosity": 0.01,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 2.0
+    },
+    {
+      "cells": 48,
+      "dt": 0.00010416666666666667,
+      "steps": 40,
+      "viscosity": 0.25,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 2.0
+    },
+    {
+      "cells": 88,
+      "dt": 5.681818181818182e-05,
+      "steps": 8,
+      "viscosity": 0.25,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0
+    },
+    {
+      "cells": 88,
+      "dt": 5.681818181818182e-05,
+      "steps": 40,
+      "viscosity": 0.01,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0
+    },
+    {
+      "cells": 88,
+      "dt": 5.681818181818182e-05,
+      "steps": 8,
+      "viscosity": 0.01,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 1.0
+    },
+    {
+      "cells": 88,
+      "dt": 5.681818181818182e-05,
+      "steps": 40,
+      "viscosity": 0.25,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 1.0
+    },
+    {
+      "cells": 88,
+      "dt": 5.681818181818182e-05,
+      "steps": 8,
+      "viscosity": 0.25,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 2.0
+    },
+    {
+      "cells": 88,
+      "dt": 5.681818181818182e-05,
+      "steps": 40,
+      "viscosity": 0.01,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 2.0
+    },
+    {
+      "cells": 152,
+      "dt": 3.289473684210526e-05,
+      "steps": 8,
+      "viscosity": 0.01,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0
+    },
+    {
+      "cells": 152,
+      "dt": 3.289473684210526e-05,
+      "steps": 40,
+      "viscosity": 0.25,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0
+    },
+    {
+      "cells": 152,
+      "dt": 3.289473684210526e-05,
+      "steps": 8,
+      "viscosity": 0.25,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 1.0
+    },
+    {
+      "cells": 152,
+      "dt": 3.289473684210526e-05,
+      "steps": 40,
+      "viscosity": 0.01,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 1.0
+    },
+    {
+      "cells": 152,
+      "dt": 3.289473684210526e-05,
+      "steps": 8,
+      "viscosity": 0.01,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 2.0
+    },
+    {
+      "cells": 152,
+      "dt": 3.289473684210526e-05,
+      "steps": 40,
+      "viscosity": 0.25,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 2.0
+    },
+    {
+      "cells": 200,
+      "dt": 2.5e-05,
+      "steps": 8,
+      "viscosity": 0.25,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0
+    },
+    {
+      "cells": 200,
+      "dt": 2.5e-05,
+      "steps": 40,
+      "viscosity": 0.01,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0
+    },
+    {
+      "cells": 200,
+      "dt": 2.5e-05,
+      "steps": 8,
+      "viscosity": 0.01,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 1.0
+    },
+    {
+      "cells": 200,
+      "dt": 2.5e-05,
+      "steps": 40,
+      "viscosity": 0.25,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 1.0
+    },
+    {
+      "cells": 200,
+      "dt": 2.5e-05,
+      "steps": 8,
+      "viscosity": 0.25,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 2.0
+    },
+    {
+      "cells": 200,
+      "dt": 2.5e-05,
+      "steps": 40,
+      "viscosity": 0.01,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 2.0
+    }
+  ],
+  "test": [
+    {
+      "cells": 132,
+      "dt": 3.787878787878788e-05,
+      "steps": 24,
+      "viscosity": 0.05,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0
+    },
+    {
+      "cells": 132,
+      "dt": 3.787878787878788e-05,
+      "steps": 24,
+      "viscosity": 0.05,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 1.0
+    },
+    {
+      "cells": 132,
+      "dt": 3.787878787878788e-05,
+      "steps": 24,
+      "viscosity": 0.05,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 2.0
+    },
+    {
+      "cells": 208,
+      "dt": 2.403846153846154e-05,
+      "steps": 24,
+      "viscosity": 0.05,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0
+    },
+    {
+      "cells": 208,
+      "dt": 2.403846153846154e-05,
+      "steps": 24,
+      "viscosity": 0.05,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 1.0
+    },
+    {
+      "cells": 208,
+      "dt": 2.403846153846154e-05,
+      "steps": 24,
+      "viscosity": 0.05,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 2.0
+    }
+  ],
+  "actions": [
+    {
+      "preconditioner": "hypre",
+      "theta": 0.5
+    },
+    {
+      "preconditioner": "hypre",
+      "theta": 0.1
+    },
+    {
+      "preconditioner": "hypre",
+      "theta": 0.3
+    },
+    {
+      "preconditioner": "hypre",
+      "theta": 0.7
+    },
+    {
+      "preconditioner": "hypre",
+      "theta": 0.3,
+      "interpolation": "direct",
+      "max_entries": 0,
+      "aggressive_levels": 0
+    },
+    {
+      "preconditioner": "hypre",
+      "theta": 0.7,
+      "interpolation": "direct",
+      "max_entries": 0,
+      "aggressive_levels": 0
+    },
+    {
+      "preconditioner": "hypre",
+      "theta": 0.3,
+      "interpolation": "ext+i",
+      "max_entries": 2,
+      "aggressive_levels": 0
+    },
+    {
+      "preconditioner": "hypre",
+      "theta": 0.7,
+      "interpolation": "ext+i",
+      "max_entries": 2,
+      "aggressive_levels": 0
+    },
+    {
+      "preconditioner": "hypre",
+      "theta": 0.3,
+      "interpolation": "ext+i",
+      "max_entries": 0,
+      "aggressive_levels": 1
+    },
+    {
+      "preconditioner": "hypre",
+      "theta": 0.7,
+      "interpolation": "ext+i",
+      "max_entries": 0,
+      "aggressive_levels": 1
+    }
+  ],
+  "backend": "petsc-cuda",
+  "structured": true,
+  "paired_rounds": 8,
+  "primary": "Equal-weight geometric mean of case median ANN/fixed wall ratios; report every case",
+  "controls": "Train-only per-role constant and one-split rule on the identical action set"
+}

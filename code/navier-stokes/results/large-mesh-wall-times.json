@@ -1,0 +1,53 @@
+{
+  "scope": "Stock warm 0.5 in the four 38406 physical cases. Medians over four rounds. Other wall time is the per-round remainder after assembly and the two operator setup/solve timers; it includes time-stepping and diagnostics. Category medians need not sum exactly. Fractions come from matched individual runs.",
+  "cases": [
+    {
+      "cells": 256,
+      "viscosity": 0.035,
+      "full_seconds": 5.859434807905927,
+      "assembly_seconds": 2.5150052228709683,
+      "velocity_setup_and_solve_seconds": 0.7043385284487158,
+      "pressure_setup_and_solve_seconds": 0.6834927103482187,
+      "other_seconds": 1.971753338119015,
+      "velocity_fraction": 0.11981706475199336,
+      "pressure_fraction": 0.11665067410345265,
+      "linear_fraction": 0.23426664742122805
+    },
+    {
+      "cells": 384,
+      "viscosity": 0.25,
+      "full_seconds": 14.405831838026643,
+      "assembly_seconds": 6.836807053070515,
+      "velocity_setup_and_solve_seconds": 1.9195822519250214,
+      "pressure_setup_and_solve_seconds": 1.145581229007803,
+      "other_seconds": 4.469722725683823,
+      "velocity_fraction": 0.13325183430990986,
+      "pressure_fraction": 0.07970542292328496,
+      "linear_fraction": 0.21291289112001716
+    },
+    {
+      "cells": 256,
+      "viscosity": 0.25,
+      "full_seconds": 5.945322028826922,
+      "assembly_seconds": 2.4294371474534273,
+      "velocity_setup_and_solve_seconds": 0.8184937939513475,
+      "pressure_setup_and_solve_seconds": 0.7162345200777054,
+      "other_seconds": 1.9851264741737396,
+      "velocity_fraction": 0.13775029063187982,
+      "pressure_fraction": 0.12155346555231944,
+      "linear_fraction": 0.25975961483896665
+    },
+    {
+      "cells": 384,
+      "viscosity": 0.035,
+      "full_seconds": 13.648990427376702,
+      "assembly_seconds": 6.702979121124372,
+      "velocity_setup_and_solve_seconds": 1.5131421842379496,
+      "pressure_setup_and_solve_seconds": 1.0499753693584353,
+      "other_seconds": 4.411074798554182,
+      "velocity_fraction": 0.11094460144099211,
+      "pressure_fraction": 0.07699237456498292,
+      "linear_fraction": 0.18792392946826886
+    }
+  ]
+}

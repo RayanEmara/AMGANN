@@ -1,0 +1,31 @@
+#!/bin/bash
+#PBS -N ns_hierarchy
+#PBS -q gpu
+#PBS -l select=1:ncpus=2:ngpus=1:mem=16gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+set -euo pipefail
+umask 077
+src="$PBS_O_WORKDIR/code/navier-stokes"
+project="/work/$(id -un)/amg-ann"
+dest="$project/runs/hierarchy-$PBS_JOBID"
+mkdir -p "$project/runs"
+mkdir "$dest"
+hostname > "$dest/node.txt"
+nvidia-smi --query-gpu=name,driver_version,uuid --format=csv > "$dest/gpu.csv"
+bind="$src:/ns:ro,$dest:/results"
+checkpoint=()
+if [[ -n "${NS_CONFIRM_FROM:-}" && -n "${NS_RESUME_FROM:-}" ]]; then
+    echo "Set either NS_CONFIRM_FROM or NS_RESUME_FROM." >&2
+    exit 2
+fi
+source_dir="${NS_CONFIRM_FROM:-${NS_RESUME_FROM:-}}"
+if [[ -n "$source_dir" ]]; then
+    bind+=",$source_dir:/original:ro"
+    mode=--resume
+    if [[ -n "${NS_CONFIRM_FROM:-}" ]]; then mode=--confirm; fi
+    checkpoint=("$mode" /original --source-name "$source_dir")
+fi
+apptainer exec --nv --bind "$bind" --env PYTHONPATH=/ns --env "PETSC_OPTIONS=-use_gpu_aware_mpi 0" \
+    "$project/ns-l4.sif" /opt/ns/bin/python -u /ns/cluster/benchmark_hierarchy.py \
+    /results/measurements "${checkpoint[@]}" > "$dest/progress.log" 2>&1

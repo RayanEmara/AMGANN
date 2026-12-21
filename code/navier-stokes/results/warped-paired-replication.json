@@ -1,0 +1,51 @@
+{
+  "allocations": [
+    "38397.login01",
+    "38408.login01"
+  ],
+  "metric": "Median log ANN/control ratio over paired rounds, then equal weight across physical cases and both allocations. Convert to fraction of wall time saved.",
+  "uncertainty": "Descriptive 95% interval from 5000 within-size case and paired-round resamples, conditional on these two allocations and frozen models.",
+  "arms": {
+    "fixed": {
+      "fraction_saved": 0.04256433265699611,
+      "interval_95": [
+        0.02821421147722119,
+        0.05614037519301231
+      ],
+      "cases_with_same_pair": 0,
+      "paired_wins_for_ann": 136,
+      "paired_rounds": 160
+    },
+    "constant": {
+      "fraction_saved": 0.003018947106207759,
+      "interval_95": [
+        -0.00451715629133283,
+        0.012007810561660334
+      ],
+      "cases_with_same_pair": 7,
+      "paired_wins_for_ann": 85,
+      "paired_rounds": 160
+    },
+    "stump": {
+      "fraction_saved": 0.0031252338145024705,
+      "interval_95": [
+        -0.004101378531635414,
+        0.011216204910461644
+      ],
+      "cases_with_same_pair": 3,
+      "paired_wins_for_ann": 82,
+      "paired_rounds": 160
+    },
+    "neighbor": {
+      "fraction_saved": -0.002534740476627606,
+      "interval_95": [
+        -0.010749149360791604,
+        0.006047702546596222
+      ],
+      "cases_with_same_pair": 4,
+      "paired_wins_for_ann": 81,
+      "paired_rounds": 160
+    }
+  },
+  "lower_5pct_gain_vs_strongest_conventional": -0.009404807740814957
+}

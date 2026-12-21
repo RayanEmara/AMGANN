@@ -1,0 +1,497 @@
+{
+  "protocol": {
+    "train": [
+      {
+        "config": {
+          "cells": 24,
+          "dt": 0.00010416666666666667,
+          "steps": 24,
+          "viscosity": 0.01,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.12
+      },
+      {
+        "config": {
+          "cells": 24,
+          "dt": 0.00010416666666666667,
+          "steps": 24,
+          "viscosity": 0.3,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.12
+      },
+      {
+        "config": {
+          "cells": 24,
+          "dt": 0.00010416666666666667,
+          "steps": 24,
+          "viscosity": 0.01,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.48
+      },
+      {
+        "config": {
+          "cells": 24,
+          "dt": 0.00010416666666666667,
+          "steps": 24,
+          "viscosity": 0.3,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.48
+      },
+      {
+        "config": {
+          "cells": 24,
+          "dt": 0.00010416666666666667,
+          "steps": 24,
+          "viscosity": 0.01,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.82
+      },
+      {
+        "config": {
+          "cells": 24,
+          "dt": 0.00010416666666666667,
+          "steps": 24,
+          "viscosity": 0.3,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.82
+      },
+      {
+        "config": {
+          "cells": 42,
+          "dt": 5.9523809523809524e-05,
+          "steps": 24,
+          "viscosity": 0.01,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.12
+      },
+      {
+        "config": {
+          "cells": 42,
+          "dt": 5.9523809523809524e-05,
+          "steps": 24,
+          "viscosity": 0.3,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.12
+      },
+      {
+        "config": {
+          "cells": 42,
+          "dt": 5.9523809523809524e-05,
+          "steps": 24,
+          "viscosity": 0.01,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.48
+      },
+      {
+        "config": {
+          "cells": 42,
+          "dt": 5.9523809523809524e-05,
+          "steps": 24,
+          "viscosity": 0.3,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.48
+      },
+      {
+        "config": {
+          "cells": 42,
+          "dt": 5.9523809523809524e-05,
+          "steps": 24,
+          "viscosity": 0.01,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.82
+      },
+      {
+        "config": {
+          "cells": 42,
+          "dt": 5.9523809523809524e-05,
+          "steps": 24,
+          "viscosity": 0.3,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.82
+      },
+      {
+        "config": {
+          "cells": 64,
+          "dt": 3.90625e-05,
+          "steps": 24,
+          "viscosity": 0.01,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.12
+      },
+      {
+        "config": {
+          "cells": 64,
+          "dt": 3.90625e-05,
+          "steps": 24,
+          "viscosity": 0.3,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.12
+      },
+      {
+        "config": {
+          "cells": 64,
+          "dt": 3.90625e-05,
+          "steps": 24,
+          "viscosity": 0.01,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.48
+      },
+      {
+        "config": {
+          "cells": 64,
+          "dt": 3.90625e-05,
+          "steps": 24,
+          "viscosity": 0.3,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.48
+      },
+      {
+        "config": {
+          "cells": 64,
+          "dt": 3.90625e-05,
+          "steps": 24,
+          "viscosity": 0.01,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.82
+      },
+      {
+        "config": {
+          "cells": 64,
+          "dt": 3.90625e-05,
+          "steps": 24,
+          "viscosity": 0.3,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.82
+      },
+      {
+        "config": {
+          "cells": 88,
+          "dt": 2.840909090909091e-05,
+          "steps": 24,
+          "viscosity": 0.01,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.12
+      },
+      {
+        "config": {
+          "cells": 88,
+          "dt": 2.840909090909091e-05,
+          "steps": 24,
+          "viscosity": 0.3,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.12
+      },
+      {
+        "config": {
+          "cells": 88,
+          "dt": 2.840909090909091e-05,
+          "steps": 24,
+          "viscosity": 0.01,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.48
+      },
+      {
+        "config": {
+          "cells": 88,
+          "dt": 2.840909090909091e-05,
+          "steps": 24,
+          "viscosity": 0.3,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.48
+      },
+      {
+        "config": {
+          "cells": 88,
+          "dt": 2.840909090909091e-05,
+          "steps": 24,
+          "viscosity": 0.01,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.82
+      },
+      {
+        "config": {
+          "cells": 88,
+          "dt": 2.840909090909091e-05,
+          "steps": 24,
+          "viscosity": 0.3,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.82
+      }
+    ],
+    "test": [
+      {
+        "config": {
+          "cells": 52,
+          "dt": 4.807692307692308e-05,
+          "steps": 24,
+          "viscosity": 0.035,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.28
+      },
+      {
+        "config": {
+          "cells": 52,
+          "dt": 4.807692307692308e-05,
+          "steps": 24,
+          "viscosity": 0.23,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.28
+      },
+      {
+        "config": {
+          "cells": 52,
+          "dt": 4.807692307692308e-05,
+          "steps": 24,
+          "viscosity": 0.035,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.66
+      },
+      {
+        "config": {
+          "cells": 52,
+          "dt": 4.807692307692308e-05,
+          "steps": 24,
+          "viscosity": 0.23,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.66
+      },
+      {
+        "config": {
+          "cells": 76,
+          "dt": 3.289473684210526e-05,
+          "steps": 24,
+          "viscosity": 0.035,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.28
+      },
+      {
+        "config": {
+          "cells": 76,
+          "dt": 3.289473684210526e-05,
+          "steps": 24,
+          "viscosity": 0.23,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.28
+      },
+      {
+        "config": {
+          "cells": 76,
+          "dt": 3.289473684210526e-05,
+          "steps": 24,
+          "viscosity": 0.035,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.66
+      },
+      {
+        "config": {
+          "cells": 76,
+          "dt": 3.289473684210526e-05,
+          "steps": 24,
+          "viscosity": 0.23,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.66
+      }
+    ],
+    "thresholds": [
+      0.025,
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "backend": "petsc-cuda",
+    "quadrature": "reference Q2/Q1 with order 6",
+    "label_repeats": 3,
+    "evaluation_rounds": 10,
+    "seed": 2127,
+    "modes": [
+      "fixed",
+      "constant",
+      "stump",
+      "neighbor",
+      "ann"
+    ],
+    "ann": "One 8-unit tanh hidden layer; Adam 300 steps smooth-L1 loss on log cost ratios; seed 7",
+    "controls": "Per-role constant and one-split cost rule; per-role four inverse-distance nearest neighbors with train-only feature scales",
+    "primary": "Equal-case geometric mean of median full-simulation time ratios, all test cases",
+    "map": "s/(3*pi) times (sin(pi*x)^2 sin(2*pi*y), -sin(pi*y)^2 sin(2*pi*x))",
+    "profile": "cluster",
+    "evaluation_seed": 3904,
+    "confirmation_seed": 3905,
+    "labels": "Backend-specific warm trajectory replays; one warm-up per threshold and role before timing",
+    "measurement": "All held-out cases; fixed, constant, stump, neighbor, ANN; five-arm Williams design plus reverse"
+  },
+  "versions": {
+    "python": "3.10.12",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "scikit_fem": "12.0.2",
+    "petsc": [
+      3,
+      22,
+      5
+    ]
+  }
+}

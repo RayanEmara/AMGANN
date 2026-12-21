@@ -1,0 +1,12 @@
+#!/bin/bash
+#PBS -N ns_confirm
+#PBS -q gpu
+#PBS -l select=1:ncpus=2:ngpus=1:mem=16gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+set -euo pipefail
+umask 077
+cd "$PBS_O_WORKDIR"
+dest="/work/$(id -un)/amg-ann/runs/confirmation-$PBS_JOBID"
+mkdir "$dest"
+python3 code/navier-stokes/cluster/confirm_studies.py "${NS_STUDIES:?Set the absolute manifest path}" "$dest/decision.json"

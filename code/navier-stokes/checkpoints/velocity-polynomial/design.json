@@ -1,0 +1,238 @@
+{
+  "training": [
+    {
+      "cells": 32,
+      "dt": 0.00012,
+      "steps": 24,
+      "viscosity": 0.015,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0,
+      "x_waves": 1,
+      "y_waves": 1
+    },
+    {
+      "cells": 32,
+      "dt": 0.00012,
+      "steps": 24,
+      "viscosity": 0.1,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0,
+      "x_waves": 1,
+      "y_waves": 1
+    },
+    {
+      "cells": 32,
+      "dt": 0.00012,
+      "steps": 24,
+      "viscosity": 0.5,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0,
+      "x_waves": 1,
+      "y_waves": 1
+    },
+    {
+      "cells": 72,
+      "dt": 0.00012,
+      "steps": 24,
+      "viscosity": 0.015,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0,
+      "x_waves": 1,
+      "y_waves": 1
+    },
+    {
+      "cells": 72,
+      "dt": 0.00012,
+      "steps": 24,
+      "viscosity": 0.1,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0,
+      "x_waves": 1,
+      "y_waves": 1
+    },
+    {
+      "cells": 72,
+      "dt": 0.00012,
+      "steps": 24,
+      "viscosity": 0.5,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0,
+      "x_waves": 1,
+      "y_waves": 1
+    },
+    {
+      "cells": 112,
+      "dt": 0.00012,
+      "steps": 24,
+      "viscosity": 0.015,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0,
+      "x_waves": 1,
+      "y_waves": 1
+    },
+    {
+      "cells": 112,
+      "dt": 0.00012,
+      "steps": 24,
+      "viscosity": 0.1,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0,
+      "x_waves": 1,
+      "y_waves": 1
+    },
+    {
+      "cells": 112,
+      "dt": 0.00012,
+      "steps": 24,
+      "viscosity": 0.5,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0,
+      "x_waves": 1,
+      "y_waves": 1
+    },
+    {
+      "cells": 160,
+      "dt": 0.00012,
+      "steps": 24,
+      "viscosity": 0.015,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0,
+      "x_waves": 1,
+      "y_waves": 1
+    },
+    {
+      "cells": 160,
+      "dt": 0.00012,
+      "steps": 24,
+      "viscosity": 0.1,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0,
+      "x_waves": 1,
+      "y_waves": 1
+    },
+    {
+      "cells": 160,
+      "dt": 0.00012,
+      "steps": 24,
+      "viscosity": 0.5,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0,
+      "x_waves": 1,
+      "y_waves": 1
+    }
+  ],
+  "tests": [
+    {
+      "cells": 92,
+      "dt": 0.00012,
+      "steps": 24,
+      "viscosity": 0.035,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0,
+      "x_waves": 1,
+      "y_waves": 1
+    },
+    {
+      "cells": 92,
+      "dt": 0.00012,
+      "steps": 24,
+      "viscosity": 0.035,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0,
+      "x_waves": 2,
+      "y_waves": 1
+    },
+    {
+      "cells": 92,
+      "dt": 0.00012,
+      "steps": 24,
+      "viscosity": 0.25,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0,
+      "x_waves": 1,
+      "y_waves": 1
+    },
+    {
+      "cells": 92,
+      "dt": 0.00012,
+      "steps": 24,
+      "viscosity": 0.25,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0,
+      "x_waves": 2,
+      "y_waves": 1
+    },
+    {
+      "cells": 148,
+      "dt": 0.00012,
+      "steps": 24,
+      "viscosity": 0.035,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0,
+      "x_waves": 1,
+      "y_waves": 1
+    },
+    {
+      "cells": 148,
+      "dt": 0.00012,
+      "steps": 24,
+      "viscosity": 0.035,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0,
+      "x_waves": 2,
+      "y_waves": 1
+    },
+    {
+      "cells": 148,
+      "dt": 0.00012,
+      "steps": 24,
+      "viscosity": 0.25,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0,
+      "x_waves": 1,
+      "y_waves": 1
+    },
+    {
+      "cells": 148,
+      "dt": 0.00012,
+      "steps": 24,
+      "viscosity": 0.25,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0,
+      "x_waves": 2,
+      "y_waves": 1
+    }
+  ],
+  "modes": [
+    "baseline",
+    "sampled",
+    "device_table",
+    "device_chebyshev",
+    "device_least_squares",
+    "device_ann"
+  ],
+  "rounds": 6,
+  "backend": "petsc-cuda",
+  "seed": 451,
+  "model_sha256": "dfd4256ea841dbca3a150765f0f66db3ee52096c428bd9a834ba34c894792722"
+}

@@ -1,0 +1,23 @@
+{
+  "evaluation_seed": 3904,
+  "allocation": "38397.login01",
+  "hardware_software": {
+    "backend": "petsc-cuda",
+    "versions": {
+      "python": "3.10.12",
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+      "numpy": "1.26.4",
+      "scipy": "1.13.1",
+      "scikit_fem": "12.0.2",
+      "petsc": [
+        3,
+        22,
+        5
+      ]
+    },
+    "gpu_driver": "NVIDIA L4|580.178.04",
+    "container_sha256": "0fec5b2e916fa0e0f117423b9d2afe7eb313a5bec3d9d5dce04e4bd0fce4bea4"
+  },
+  "operation": "train",
+  "source": null
+}

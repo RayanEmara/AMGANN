@@ -1,0 +1,487 @@
+{
+  "scope": "Frozen comparison after training. Reassembled both operators for each of 16 held-out physical cases on the Mac and compared threshold choices with the original GPU records. No new runtime estimate.",
+  "total_decisions": 32,
+  "refit_agrees_with_GPU_decisions": 32,
+  "cases": [
+    {
+      "suite": "original held-out GPU cases",
+      "case": {
+        "config": {
+          "cells": 52,
+          "dt": 4.807692307692308e-05,
+          "steps": 24,
+          "viscosity": 0.035,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.28
+      },
+      "applied_on_GPU": [
+        0.3,
+        0.3
+      ],
+      "archived_model_on_Mac": [
+        0.3,
+        0.3
+      ],
+      "workstation_refit_on_Mac": [
+        0.3,
+        0.3
+      ],
+      "max_absolute_score_delta_between_fits": 4.470348358154297e-08
+    },
+    {
+      "suite": "original held-out GPU cases",
+      "case": {
+        "config": {
+          "cells": 52,
+          "dt": 4.807692307692308e-05,
+          "steps": 24,
+          "viscosity": 0.23,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.28
+      },
+      "applied_on_GPU": [
+        0.025,
+        0.3
+      ],
+      "archived_model_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "workstation_refit_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "max_absolute_score_delta_between_fits": 5.21540641784668e-08
+    },
+    {
+      "suite": "original held-out GPU cases",
+      "case": {
+        "config": {
+          "cells": 52,
+          "dt": 4.807692307692308e-05,
+          "steps": 24,
+          "viscosity": 0.035,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.66
+      },
+      "applied_on_GPU": [
+        0.025,
+        0.3
+      ],
+      "archived_model_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "workstation_refit_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "max_absolute_score_delta_between_fits": 5.21540641784668e-08
+    },
+    {
+      "suite": "original held-out GPU cases",
+      "case": {
+        "config": {
+          "cells": 52,
+          "dt": 4.807692307692308e-05,
+          "steps": 24,
+          "viscosity": 0.23,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.66
+      },
+      "applied_on_GPU": [
+        0.025,
+        0.3
+      ],
+      "archived_model_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "workstation_refit_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "max_absolute_score_delta_between_fits": 5.960464477539063e-08
+    },
+    {
+      "suite": "original held-out GPU cases",
+      "case": {
+        "config": {
+          "cells": 76,
+          "dt": 3.289473684210526e-05,
+          "steps": 24,
+          "viscosity": 0.035,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.28
+      },
+      "applied_on_GPU": [
+        0.025,
+        0.3
+      ],
+      "archived_model_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "workstation_refit_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "max_absolute_score_delta_between_fits": 5.960464477539063e-08
+    },
+    {
+      "suite": "original held-out GPU cases",
+      "case": {
+        "config": {
+          "cells": 76,
+          "dt": 3.289473684210526e-05,
+          "steps": 24,
+          "viscosity": 0.23,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.28
+      },
+      "applied_on_GPU": [
+        0.025,
+        0.3
+      ],
+      "archived_model_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "workstation_refit_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "max_absolute_score_delta_between_fits": 5.960464477539063e-08
+    },
+    {
+      "suite": "original held-out GPU cases",
+      "case": {
+        "config": {
+          "cells": 76,
+          "dt": 3.289473684210526e-05,
+          "steps": 24,
+          "viscosity": 0.035,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.66
+      },
+      "applied_on_GPU": [
+        0.025,
+        0.3
+      ],
+      "archived_model_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "workstation_refit_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "max_absolute_score_delta_between_fits": 8.940696716308594e-08
+    },
+    {
+      "suite": "original held-out GPU cases",
+      "case": {
+        "config": {
+          "cells": 76,
+          "dt": 3.289473684210526e-05,
+          "steps": 24,
+          "viscosity": 0.23,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.66
+      },
+      "applied_on_GPU": [
+        0.025,
+        0.3
+      ],
+      "archived_model_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "workstation_refit_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "max_absolute_score_delta_between_fits": 5.960464477539063e-08
+    },
+    {
+      "suite": "larger held-out GPU cases",
+      "case": {
+        "config": {
+          "cells": 200,
+          "dt": 1.25e-05,
+          "steps": 24,
+          "viscosity": 0.035,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.28
+      },
+      "applied_on_GPU": [
+        0.025,
+        0.3
+      ],
+      "archived_model_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "workstation_refit_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "max_absolute_score_delta_between_fits": 1.4156103134155273e-07
+    },
+    {
+      "suite": "larger held-out GPU cases",
+      "case": {
+        "config": {
+          "cells": 104,
+          "dt": 2.403846153846154e-05,
+          "steps": 24,
+          "viscosity": 0.035,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.28
+      },
+      "applied_on_GPU": [
+        0.025,
+        0.3
+      ],
+      "archived_model_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "workstation_refit_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "max_absolute_score_delta_between_fits": 2.9802322387695312e-08
+    },
+    {
+      "suite": "larger held-out GPU cases",
+      "case": {
+        "config": {
+          "cells": 104,
+          "dt": 2.403846153846154e-05,
+          "steps": 24,
+          "viscosity": 0.23,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.66
+      },
+      "applied_on_GPU": [
+        0.025,
+        0.3
+      ],
+      "archived_model_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "workstation_refit_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "max_absolute_score_delta_between_fits": 5.960464477539063e-08
+    },
+    {
+      "suite": "larger held-out GPU cases",
+      "case": {
+        "config": {
+          "cells": 200,
+          "dt": 1.25e-05,
+          "steps": 24,
+          "viscosity": 0.035,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.66
+      },
+      "applied_on_GPU": [
+        0.025,
+        0.3
+      ],
+      "archived_model_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "workstation_refit_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "max_absolute_score_delta_between_fits": 6.332993507385254e-08
+    },
+    {
+      "suite": "larger held-out GPU cases",
+      "case": {
+        "config": {
+          "cells": 104,
+          "dt": 2.403846153846154e-05,
+          "steps": 24,
+          "viscosity": 0.23,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.28
+      },
+      "applied_on_GPU": [
+        0.025,
+        0.3
+      ],
+      "archived_model_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "workstation_refit_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "max_absolute_score_delta_between_fits": 1.1920928955078125e-07
+    },
+    {
+      "suite": "larger held-out GPU cases",
+      "case": {
+        "config": {
+          "cells": 200,
+          "dt": 1.25e-05,
+          "steps": 24,
+          "viscosity": 0.23,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.28
+      },
+      "applied_on_GPU": [
+        0.025,
+        0.3
+      ],
+      "archived_model_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "workstation_refit_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "max_absolute_score_delta_between_fits": 4.842877388000488e-08
+    },
+    {
+      "suite": "larger held-out GPU cases",
+      "case": {
+        "config": {
+          "cells": 200,
+          "dt": 1.25e-05,
+          "steps": 24,
+          "viscosity": 0.23,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.66
+      },
+      "applied_on_GPU": [
+        0.025,
+        0.3
+      ],
+      "archived_model_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "workstation_refit_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "max_absolute_score_delta_between_fits": 6.705522537231445e-08
+    },
+    {
+      "suite": "larger held-out GPU cases",
+      "case": {
+        "config": {
+          "cells": 104,
+          "dt": 2.403846153846154e-05,
+          "steps": 24,
+          "viscosity": 0.035,
+          "rtol": 1e-09,
+          "warm_start": true,
+          "wall_grading": 0.0,
+          "x_waves": 1,
+          "y_waves": 1
+        },
+        "strength": 0.66
+      },
+      "applied_on_GPU": [
+        0.025,
+        0.3
+      ],
+      "archived_model_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "workstation_refit_on_Mac": [
+        0.025,
+        0.3
+      ],
+      "max_absolute_score_delta_between_fits": 1.1920928955078125e-07
+    }
+  ]
+}

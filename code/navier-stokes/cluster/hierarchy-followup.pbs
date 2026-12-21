@@ -1,0 +1,34 @@
+#!/bin/bash
+#PBS -N ns_hier_follow
+#PBS -q gpu
+#PBS -l select=1:ncpus=2:ngpus=1:mem=16gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+set -euo pipefail
+umask 077
+: "${NS_HIERARCHY_FROM:?Set NS_HIERARCHY_FROM to the hierarchy-38392 measurements directory}"
+if [[ -n "${NS_STOP_EPOCH:-}" && ! "$NS_STOP_EPOCH" =~ ^[0-9]{1,12}$ ]]; then
+    echo "Invalid NS_STOP_EPOCH" >&2
+    exit 2
+fi
+if [[ -n "${NS_STOP_EPOCH:-}" && "${1:-}" != --launch ]]; then
+    remaining=$((10#$NS_STOP_EPOCH - $(date +%s) - 20))
+    if ((remaining <= 0)); then exit 124; fi
+    exec timeout --signal=TERM --kill-after=10s "${remaining}s" bash \
+        "$PBS_O_WORKDIR/code/navier-stokes/cluster/hierarchy-followup.pbs" --launch
+fi
+project="/work/$(id -un)/amg-ann"
+src="$PBS_O_WORKDIR/code/navier-stokes"
+dest="$project/runs/hierarchy-followup-$PBS_JOBID"
+mkdir -p "$project/runs"
+mkdir "$dest"
+hostname > "$dest/node.txt"
+printf 'PBS_JOBID=%s\nCUDA_VISIBLE_DEVICES=%s\nNVIDIA_VISIBLE_DEVICES=%s\nNS_STOP_EPOCH=%s\n' \
+    "$PBS_JOBID" "${CUDA_VISIBLE_DEVICES:-}" "${NVIDIA_VISIBLE_DEVICES:-}" "${NS_STOP_EPOCH:-}" > "$dest/allocation.txt"
+nvidia-smi --query-gpu=index,name,uuid,driver_version --format=csv > "$dest/gpu.csv"
+# Static inventory only. No clock settings or per-process information are needed.
+exec apptainer exec --nv --bind "$src:/ns:ro,$NS_HIERARCHY_FROM:/original:ro,$dest:/results" \
+    --env PYTHONPATH=/ns --env "PETSC_OPTIONS=-use_gpu_aware_mpi 0" \
+    --env "NS_ALLOCATION=$PBS_JOBID" --env "NS_SOURCE_PATH=$NS_HIERARCHY_FROM" \
+    "$project/ns-l4.sif" /opt/ns/bin/python -u /ns/cluster/benchmark_hierarchy_followup.py \
+    /original /results/measurements > "$dest/progress.log" 2>&1

@@ -24,9 +24,11 @@ cd "$scratch"
 nvidia-smi --query-gpu=name,driver_version,uuid --format=csv > gpu.csv
 # Explicit binds also work on sites that do not mount /work or scratch by default.
 runner=(apptainer exec --nv --bind "$src:/ns:ro,$scratch:/run-ns" --pwd /run-ns
-        --env PYTHONPATH=/ns --env NS_TEST_BACKEND=petsc-cuda "$sif" /opt/ns/bin/python)
+        --env PYTHONPATH=/ns --env NS_TEST_BACKEND=petsc-cuda
+        # The image uses standard Open MPI. Each CUDA solve uses COMM_SELF.
+        --env "PETSC_OPTIONS=-use_gpu_aware_mpi 0" "$sif" /opt/ns/bin/python)
 if [[ $profile == smoke ]]; then
-    "${runner[@]}" -m pytest -p no:cacheprovider -q /ns/tests/test_solver.py
+    "${runner[@]}" -m pytest -p no:cacheprovider -s -q /ns/tests/test_solver.py
 fi
 "${runner[@]}" -m ns_amg collect --backend petsc-cuda --profile "$profile" --steps "$steps" --repeats "$trials" --output dataset
 "${runner[@]}" -m ns_amg train --dataset dataset --epochs "$epochs" --output model.npz

@@ -1,0 +1,24 @@
+#!/bin/bash
+#PBS -N ns_warped_amg
+#PBS -q gpu
+#PBS -l select=1:ncpus=2:ngpus=1:mem=16gb
+#PBS -l walltime=03:00:00
+#PBS -j oe
+set -euo pipefail
+runner="$PBS_O_WORKDIR/code/navier-stokes/cluster/run_warped_gpu.sh"
+if [[ -z "${NS_STOP_EPOCH:-}" ]]; then
+    exec bash "$runner"
+fi
+if [[ ! "$NS_STOP_EPOCH" =~ ^[0-9]{1,12}$ ]]; then
+    echo "NS_STOP_EPOCH must be a UTC Unix timestamp in seconds." >&2
+    exit 2
+fi
+# Recompute the time budget when PBS actually starts the job. GNU timeout
+# supervises the entire launcher and Apptainer's process group. Leave ten
+# seconds for forced termination and ten more before the user's deadline.
+remaining=$((10#$NS_STOP_EPOCH - $(date +%s) - 20))
+if (( remaining <= 0 )); then
+    echo "The configured deadline is within the shutdown margin." >&2
+    exit 124
+fi
+exec timeout --signal=TERM --kill-after=10s "${remaining}s" bash "$runner"

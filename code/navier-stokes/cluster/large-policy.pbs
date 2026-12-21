@@ -1,0 +1,25 @@
+#!/bin/bash
+#PBS -N ns_large_policy
+#PBS -q gpu
+#PBS -l select=1:ncpus=2:ngpus=1:mem=16gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+set -euo pipefail
+umask 077
+src="$PBS_O_WORKDIR/code/navier-stokes"
+project="/work/$(id -un)/amg-ann"
+prior=${NS_POLICY_DIR:?Set NS_POLICY_DIR to the frozen 24-step model directory}
+experiment=large-policy
+argument=--large-from
+if [[ ${NS_RETRAIN_LARGE:-0} == 1 ]]; then
+    experiment=large-retrained
+    argument=--retrain-large-from
+fi
+output="$project/runs/$experiment-$PBS_JOBID"
+mkdir "$output"
+hostname > "$output/node.txt"
+nvidia-smi --query-gpu=name,driver_version,uuid --format=csv > "$output/gpu.csv"
+apptainer exec --nv --bind "$src:/ns:ro,$prior:/prior:ro,$output:/results" \
+    --env PYTHONPATH=/ns --env "PETSC_OPTIONS=-use_gpu_aware_mpi 0" \
+    "$project/ns-l4.sif" /opt/ns/bin/python -u /ns/cluster/benchmark_warm_policy.py \
+    /results/measurements "$argument" /prior > "$output/progress.log" 2>&1

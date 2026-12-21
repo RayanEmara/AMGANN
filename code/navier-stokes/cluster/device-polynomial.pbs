@@ -1,0 +1,25 @@
+#!/bin/bash
+#PBS -N ns_poly_native
+#PBS -q gpu
+#PBS -l select=1:ncpus=2:ngpus=1:mem=16gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+set -euo pipefail
+umask 077
+src="$PBS_O_WORKDIR/code/navier-stokes"
+project="/work/$(id -un)/amg-ann"
+dest="$project/runs/poly-native-$PBS_JOBID"
+mkdir "$dest"
+hostname > "$dest/node.txt"
+nvidia-smi --query-gpu=name,driver_version,uuid --format=csv > "$dest/gpu.csv"
+bind="$src:/ns:ro,$dest:/results"
+confirm=()
+if [[ -n "${NS_CONFIRM_FROM:-}" ]]; then
+    bind+=",$NS_CONFIRM_FROM:/original:ro"
+    confirm=(--confirm-from /original)
+fi
+apptainer exec --nv --bind "$bind" --env PYTHONPATH=/ns --env "PETSC_OPTIONS=-use_gpu_aware_mpi 0" \
+    "$project/ns-l4.sif" /opt/ns/bin/python -u /ns/cluster/benchmark_velocity_polynomial.py \
+    /results/measurements --backend petsc-cuda --rounds 6 --dt 0.00012 \
+    --train-meshes 32 72 112 160 --test-meshes 92 148 --test-wave 1 1 --test-wave 2 1 \
+    --modes baseline sampled device_table device_chebyshev device_least_squares device_ann "${confirm[@]}" > "$dest/progress.log" 2>&1

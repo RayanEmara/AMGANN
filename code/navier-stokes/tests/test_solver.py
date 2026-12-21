@@ -1,8 +1,10 @@
 import os
+from unittest.mock import Mock
 
 import numpy as np
 import pytest
-from scipy.sparse.linalg import spsolve
+from scipy.sparse import diags
+from scipy.sparse.linalg import aslinearoperator, splu, spsolve
 
 from ns_amg.fem import Config, Discretization, simulate
 from ns_amg.linear import AMGSolver
@@ -39,6 +41,22 @@ def test_amg_matches_direct_solution_and_reuses_setup(theta):
         solver.close()
 
 
+@pytest.mark.parametrize("custom_cycle", [True, False])
+def test_alternative_preconditioners_solve_original_system(custom_cycle):
+    if custom_cycle and BACKEND != "pyamg":
+        pytest.skip("The custom LinearOperator cycle is a CPU PyAMG experiment")
+    matrix = Discretization(Config(cells=6)).pressure_matrix
+    diagonal = matrix.diagonal()
+    pc = aslinearoperator(diags(1 / diagonal)) if custom_cycle else diags(diagonal)
+    rhs = np.random.default_rng(142).normal(size=matrix.shape[0])
+    solver = AMGSolver(matrix, backend=BACKEND, preconditioning_matrix=pc)
+    try:
+        x = solver.solve(rhs)
+        assert np.linalg.norm(matrix @ x - rhs) <= 1.1e-9 * np.linalg.norm(rhs)
+    finally:
+        solver.close()
+
+
 def test_manufactured_navier_stokes_refines(tmp_path):
     rows = convergence(tmp_path / "convergence", BACKEND)
     assert rows[-1]["velocity_l2_error"] < 0.001
@@ -65,12 +83,31 @@ def test_unstable_explicit_step_is_rejected():
 
 
 @pytest.mark.skipif(BACKEND != "petsc-cuda", reason="requires the cluster CUDA runtime")
-def test_cuda_flow_agrees_with_cpu_petsc():
+def test_cuda_flow_agrees_with_cpu_direct(monkeypatch):
     config = Config(cells=8, steps=3)
-    _, reference, _ = simulate(config, "petsc")
+
+    def cpu_solver(matrix, theta, backend, rtol, *, preconditioner):
+        solver = Mock(spec=AMGSolver)
+        solver.solve = splu(matrix.tocsc()).solve
+        solver.summary.return_value = {}
+        return solver
+
+    with monkeypatch.context() as patch:
+        patch.setattr("ns_amg.fem.AMGSolver", cpu_solver)
+        _, reference, _ = simulate(config, "scipy-direct")
     report, actual, _ = simulate(config, "petsc-cuda")
     for role in ("velocity", "pressure"):
         assert report["linear"][role]["matrix_type"] == "seqaijcusparse"
         assert report["linear"][role]["vector_type"] == "seqcuda"
     for name in ("u", "v", "p"):
         np.testing.assert_allclose(actual[name], reference[name], atol=1e-6, rtol=1e-6)
+
+
+def test_temporal_guesses_preserve_solution_and_reduce_iterations():
+    settings = dict(cells=8, steps=8, dt=0.0003)
+    cold, reference, _ = simulate(Config(**settings), BACKEND)
+    warm, actual, _ = simulate(Config(**settings, warm_start=True), BACKEND)
+    for name, atol in (("u", 1e-6), ("v", 1e-6), ("p", 1e-5)):
+        np.testing.assert_allclose(actual[name], reference[name], atol=atol, rtol=0)
+    assert sum(op["iterations"] for op in warm["linear"].values()) < sum(
+        op["iterations"] for op in cold["linear"].values())

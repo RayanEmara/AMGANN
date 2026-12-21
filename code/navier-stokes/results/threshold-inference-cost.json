@@ -1,0 +1,49 @@
+{
+  "scope": "CPU-only Mac diagnostic, warm filesystem/module/matrix caches. Model loads and inference/feature timings are measured separately. Excludes FEM assembly and solving. GPU-node selection timers below are from the real 38405 simulations, not the Mac microbenchmark.",
+  "warm_file_load_101": {
+    "median_ms": 0.154834,
+    "p10_ms": 0.151125,
+    "p90_ms": 0.167791
+  },
+  "meshes": [
+    {
+      "cells": 104,
+      "decisions": [
+        0.025,
+        0.3
+      ],
+      "both_feature_vectors_101": {
+        "median_ms": 0.187666,
+        "p10_ms": 0.184667,
+        "p90_ms": 0.19475
+      },
+      "both_numpy_forwards_and_argmins_101": {
+        "median_ms": 0.00575,
+        "p10_ms": 0.0055,
+        "p90_ms": 0.005917
+      }
+    },
+    {
+      "cells": 200,
+      "decisions": [
+        0.025,
+        0.3
+      ],
+      "both_feature_vectors_101": {
+        "median_ms": 0.186667,
+        "p10_ms": 0.183709,
+        "p90_ms": 0.192625
+      },
+      "both_numpy_forwards_and_argmins_101": {
+        "median_ms": 0.005709,
+        "p10_ms": 0.005541,
+        "p90_ms": 0.005959
+      }
+    }
+  ],
+  "actual_L4_node_feature_and_forward_40": {
+    "median_ms": 1.2616424355655909,
+    "p10_ms": 1.180348638445139,
+    "p90_ms": 1.3953573536127806
+  }
+}

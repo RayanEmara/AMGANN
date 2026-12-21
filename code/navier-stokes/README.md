@@ -15,9 +15,21 @@ models are not compatible with this new CNN.
 
 [VPN access, PBS smoke test and full GPU run](CLUSTER.md).
 
+[Measured ANN savings, conventional solver comparisons and workstation training results](RESULTS.md).
+
 ## Small local run
 
-Requires Python 3.10+ and a running Docker engine. From the repository root:
+You can train the warm-started threshold ANN directly on a workstation with Python 3.10+ and CPU PyTorch. The checkout includes the original L4 timing labels. From the repository root, run the following in the project environment.
+
+```bash
+PYTHONPATH=code/navier-stokes .venv/bin/python code/navier-stokes/cluster/benchmark_warped_gpu.py \
+  data/navier-stokes/my-local-threshold-model \
+  --fit-from code/navier-stokes/checkpoints/warped-threshold
+```
+
+For a new environment, create it with `python3 -m venv .venv` and install `code/navier-stokes/requirements.txt` with `.venv/bin/python -m pip install -r code/navier-stokes/requirements.txt`. Each fit writes to a fresh output directory.
+
+The full PETSc integration run also needs a running Docker engine. From the repository root:
 
 ```bash
 bash code/navier-stokes/run_local.sh my-first-run
@@ -157,6 +169,107 @@ Python imports/backend initialization are warmed equally; process startup,
 Docker startup, output writing and offline training/data collection are excluded.
 The report also includes separate setup, solve and selection timings. A speedup
 below 1 means the ANN path was slower; no positive speedup is assumed.
+
+### Warm starts and GPU comparison experiments
+
+Pass `--warm-start` to `run` or `compare` to give CG an initial guess from
+previous time steps. Each velocity component and the pinned pressure solve
+maintain separate histories. After two solutions the guess is their linear
+extrapolation. The equations and residual checks are the same for both starts.
+`compare --warm-start` uses warm starts for both the fixed and CNN policies.
+The original CNN was trained with cold starts.
+
+For a rectangular grid, `run --pressure-solver tensor` solves pressure directly
+on the CPU and checks each result against the assembled pressure matrix.
+Velocity continues to use the selected backend. The following commands run
+the same problem with the same structured assembly and warm starts. Each
+output directory must be new or empty.
+
+```bash
+export PYTHONPATH=code/navier-stokes
+common=(--backend pyamg --cells 64 --steps 24 --dt 0.0001 --viscosity 0.05 --structured --warm-start)
+.venv/bin/python -m ns_amg run "${common[@]}" --output data/navier-stokes/rect-amg
+.venv/bin/python -m ns_amg run "${common[@]}" --pressure-solver tensor --output data/navier-stokes/rect-tensor
+```
+
+In each `run.json`, `simulation_with_model_seconds` includes model loading
+when requested, matrix assembly, all solves, diagnostics and solver cleanup.
+It excludes saving the fields to disk. The pressure solver's own timings and
+residual checks appear under `linear.pressure`. Paired statistical comparisons
+and the cluster commands are in [the cluster guide](CLUSTER.md).
+
+The scripts below run inside the GPU image with the source mounted at `/ns`
+and `PYTHONPATH=/ns`, as in the cluster runner. Mount a completed full run at
+`/prior` and a writable results directory at `/results`. Each output path
+must be new or empty.
+
+```bash
+# Compare fixed AMG and Jacobi for velocity, and sweep AMG thresholds at 96 cells.
+python /ns/cluster/benchmark_choices.py /results/choices
+
+# Compare fixed and original CNN thresholds with cold and warm starts.
+python /ns/cluster/benchmark_warm_start.py /prior/model.npz /results/starts
+
+# Learn velocity costs for the five AMG thresholds and Jacobi from GPU timings.
+python /ns/cluster/benchmark_selector.py /results/policy --dataset /prior/dataset
+
+# Evaluate the same weights on different viscosities without retraining.
+python /ns/cluster/benchmark_selector.py /results/regimes \
+  --model /results/policy/velocity-selector.npz --viscosities 0.005 0.5
+```
+
+The experimental velocity selector predicts log cost relative to AMG at 0.5.
+It uses matrix size and the mean and maximum ratio of absolute off-diagonal
+row sum to diagonal magnitude. It keeps pressure at 0.5 and uses the velocity
+baseline when the predicted improvement is below 2%. Its evaluation includes
+a fixed Jacobi-velocity comparison, model loading, and final-field checks.
+
+In a Polimi GPU benchmark with 24 steps, viscosity 0.05 and dt 0.0003, the
+following median wall times include assembly, diagnostics, solver setup and
+solves, plus model loading and inference where applicable. Each row uses
+four counterbalanced comparisons in the same allocation.
+
+| Mesh | Fixed 0.5, cold | Original CNN, cold | Fixed 0.5, warm | Original CNN, warm |
+|---|---:|---:|---:|---:|
+| 96 × 96 | 4.05 s | 4.32 s | 3.32 s | 3.49 s |
+| 112 × 112 | 5.21 s | 5.53 s | 4.40 s | 4.56 s |
+
+For fixed 0.5, warm starts reduced wall time by 18.0% and 15.6% respectively.
+Across these paired runs, the maximum componentwise velocity difference from
+the cold reference was below `9e-9`, and pressure differed by less than
+`7e-8`. Absolute times varied between GPU allocations.
+
+On a fresh 104 × 104 mesh, the frozen six-choice velocity model had the
+following median times over six counterbalanced cold-start comparisons per
+viscosity. All three policies used AMG at 0.5 for pressure.
+
+| Viscosity | Fixed AMG 0.5 | Fixed Jacobi velocity | Learned velocity choice | Learned time |
+|---|---:|---:|---|---:|
+| 0.005 | 4.027 s | 3.980 s | Jacobi | 3.998 s |
+| 0.05 | 4.468 s | 4.415 s | AMG 0.7 | 4.462 s |
+| 0.5 | 4.889 s | 6.653 s | AMG 0.5 | 4.914 s |
+
+The learned model avoided the costly Jacobi choice at high viscosity. Its
+end-to-end median was within 1% of fixed AMG on all three cases.
+
+To train and test the velocity selector with warm-started CG throughout,
+run the following inside the same GPU image. Each command trains its own
+model using 12 mesh/viscosity combinations. It then times four policies
+on five held-out cases, with eight paired rounds per case. Pressure always
+uses AMG at 0.5. The output includes training costs, frozen weights,
+per-round wall times, solver choices and field differences.
+
+```bash
+python /ns/cluster/benchmark_warm_policy.py /results/warm-24 --steps 24
+python /ns/cluster/benchmark_warm_policy.py /results/warm-6 --steps 6
+```
+
+Here, speedup is the median wall time for warm-started AMG 0.5 divided by
+the median for the tested policy on the same case and allocation. The
+numerator and denominator include assembly, setup, solves and diagnostics.
+The ANN time also includes loading the weights, extracting features and
+running inference. The one-time cost of producing labels and fitting the
+network is recorded separately in `design.json`.
 
 ## Validation and scope
 

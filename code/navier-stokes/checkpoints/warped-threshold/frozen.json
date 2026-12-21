@@ -1,0 +1,8 @@
+{
+  "labels_sha256": "83605c0ac360cd469c31d9514373a4be255e5ee5587f6a8019934e6ab2c7e807",
+  "files": {
+    "model.npz": "a89c7b27ec6d7fce986297d7563d0c99bcf2da672395614d065f05c7203234db",
+    "controls.json": "7ea26dc7f9fc9c2aeda43c6c41515db9f35752d8bfc1af03f8f695d23b6e7591",
+    "neighbors.npz": "36eec4c9132f0c3550e50fb7b65d0202f3feb0154e58544b6bbd315c8c4296eb"
+  }
+}
