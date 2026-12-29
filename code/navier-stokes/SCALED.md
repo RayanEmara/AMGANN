@@ -18,6 +18,18 @@ These are small, three-step warm-started simulations. Eight local processes coll
 
 [Full simulation timings](checkpoints/warped-5k/timing.json) include loading weights, extracting features and selecting thresholds. Replay estimates exclude those costs. Each branch was timed separately. Small differences can reflect workstation noise. These measurements do not establish CUDA performance.
 
+## L4 timing study
+
+Polimi job `41198.login01` measured 24-step PETSc/BoomerAMG runs on two NVIDIA L4s. The [GPU dataset and weights](checkpoints/warped-5k-cuda/) cover 500 training cases, 100 validation cases and 100 test cases. Training ran on CPU and selected epoch 46 for the larger network. All six threshold choices completed the timed repeats for both operators on every case.
+
+| Selector | Projected time saved vs warm 0.5 | Mean absolute log-cost error |
+|---|---:|---:|
+| Constant pair (0.1 velocity, 0.3 pressure) | 2.338% | — |
+| 142 parameters | 2.295% | 0.08236 |
+| 5,004 parameters | 2.137% | 0.08056 |
+
+The [held-out estimates](checkpoints/warped-5k-cuda/training.json) use the geometric mean of 100 case ratios on meshes 46 and 84. Each ratio adds the change in median operator replay times to the measured warm 0.5 simulation time, then divides by that baseline. These figures exclude model loading and inference. They come from one training seed and do not establish an end-to-end GPU speedup.
+
 ## Reproduce this branch
 
 From the repository root with the dependencies in `code/navier-stokes/requirements.txt` installed, use a fresh destination for each fit. The packed dataset contains the case design, timing repeats, baseline times, features and software versions.
