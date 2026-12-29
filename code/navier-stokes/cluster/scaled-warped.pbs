@@ -1,0 +1,58 @@
+#!/bin/bash
+#PBS -N ns_scaled_amg
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=2:mem=32gb
+#PBS -l walltime=16:00:00
+#PBS -j oe
+set -euo pipefail
+umask 077
+project="/work/$(id -un)/amg-ann"
+src="$PBS_O_WORKDIR/code/navier-stokes"
+image="$project/ns-l4.sif"
+run=${NS_RUN:-scaled-$PBS_JOBID}
+[[ "$run" =~ ^scaled-[a-zA-Z0-9._-]+$ ]] || exit 2
+dest="$project/runs/$run"
+mkdir -p "$dest"
+echo "outputs: $dest"
+exec 9>"$dest/run.lock"
+flock -n 9 || exit 1
+IFS=, read -ra devices <<< "${CUDA_VISIBLE_DEVICES-0,1}"
+[[ ${#devices[@]} == 2 && "${devices[0]}" != "${devices[1]}" ]] || exit 2
+nvidia-smi --query-gpu=index,name,driver_version,uuid --format=csv > "$dest/$PBS_JOBID.gpus"
+gpu=$(nvidia-smi --query-gpu=name,driver_version --format=csv,noheader | sort -u | sed 's/, */|/g')
+[[ -n "$gpu" && "$gpu" != *$'\n'* ]] || exit 2
+hash=$(sha256sum "$image")
+container=(apptainer exec --bind "$src:/ns:ro,$dest:/results" --env PYTHONPATH=/ns)
+
+worker() {
+    local device=$1
+    shift
+    "${container[@]}" --nv --env "CUDA_VISIBLE_DEVICES=$device" \
+        --env "PETSC_OPTIONS=-use_gpu_aware_mpi 0" --env "NS_GPU_PROFILE=$gpu" \
+        --env "NS_IMAGE_SHA256=${hash%% *}" "$image" /opt/ns/bin/python -u \
+        /ns/cluster/scaled_warped.py /results/labels --backend petsc-cuda --size "$size" "$@"
+}
+
+# The smaller run is an exact subset of the larger one. Both reuse verified cases.
+for size in 5k 50k; do
+    if [[ -f "$dest/$size/training.json" ]]; then continue; fi
+    echo "Collecting $size at $(date)"
+    worker "${devices[0]}" > "$dest/$PBS_JOBID-$size-0.log" 2>&1 &
+    first=$!
+    worker "${devices[1]}" --reverse > "$dest/$PBS_JOBID-$size-1.log" 2>&1 &
+    second=$!
+    status=0
+    wait "$first" || status=1
+    wait "$second" || status=1
+    if (( status )); then exit 1; fi
+    stage="$size-$PBS_JOBID"
+    mkdir "$dest/$stage"
+    "${container[@]}" "$image" /opt/ns/bin/python /ns/cluster/scaled_warped.py \
+        /results/labels --backend petsc-cuda --size "$size" --pack "/results/$stage/data.npz"
+    "${container[@]}" "$image" /opt/ns/bin/python /ns/cluster/fit_scaled_warped.py \
+        "/results/$stage/data.npz" "/results/$stage/fit" --backend petsc-cuda --size "$size"
+    mv "$dest/$stage/fit/"* "$dest/$stage/"
+    rmdir "$dest/$stage/fit"
+    mv -T "$dest/$stage" "$dest/$size"
+    echo "Completed $size at $(date)"
+done
