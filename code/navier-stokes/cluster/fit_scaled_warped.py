@@ -24,11 +24,17 @@ def load_data(path, backend, size):
     n = len(expected)
     if len(specs) != n:
         raise ValueError("Wrong number of cases")
+
+    # NumPy uniform and exp round differently on x86 and ARM. Only the
+    # three sampled continuous inputs may differ by floating-point noise.
+    def sampled_values(row):
+        case = row["case"]
+        cfg = case["config"]
+        return case.pop("strength"), cfg.pop("dt"), cfg.pop("viscosity")
+
     for spec, original in zip(specs, expected):
-        # exp() may differ by one ulp between the collector and the workstation.
-        a = spec["case"]["config"].pop("viscosity")
-        b = original["case"]["config"].pop("viscosity")
-        if not np.isclose(a, b, atol=0, rtol=1e-14) or spec != original:
+        a, b = sampled_values(spec), sampled_values(original)
+        if spec != original or not np.allclose(a, b, atol=0, rtol=1e-14):
             raise ValueError("Unexpected case, split or backend")
     if (x.shape != (n, 2, 10) or not np.isfinite(x).all()
             or wall.shape != (n, 3) or not np.isfinite(wall).all() or (wall <= 0).any()
