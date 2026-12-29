@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import numpy as np
@@ -43,6 +44,19 @@ def test_resume_pack_and_fit(study, tmp_path, monkeypatch):
     data.pack(tmp_path, "pyamg", "5k", source)
     with pytest.raises(ValueError, match="backend"):
         training.load_data(source, "petsc-cuda", "5k")
+    with np.load(source) as packed:
+        arrays = dict(packed)
+    specs = json.loads(str(arrays["design"]))
+    case = specs[0]["case"]
+    for row, key in ((case, "strength"), (case["config"], "dt"), (case["config"], "viscosity")):
+        row[key] = np.nextafter(row[key], np.inf)
+    portable = tmp_path / "portable.npz"
+    np.savez(portable, **{**arrays, "design": json.dumps(specs)})
+    training.load_data(portable, "pyamg", "5k")
+    case["strength"] += 1e-6
+    np.savez(portable, **{**arrays, "design": json.dumps(specs)})
+    with pytest.raises(ValueError, match="Unexpected case"):
+        training.load_data(portable, "pyamg", "5k")
     for size, count in (("5k", 5004), ("50k", 50003)):
         result = training.fit(source, tmp_path / size, "pyamg", size)
         assert result["cases"] == dict(train=2, validation=2, test=2)
