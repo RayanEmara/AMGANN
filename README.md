@@ -1,5 +1,7 @@
 # ANN-AMG
 
+[The 50k warped-mesh experiment, training data and measured results](code/navier-stokes/SCALED.md)
+
 This repository contains codes accompanying the paper "A Deep Learning algorithm to accelerate Algebraic Multigrid (AMG) methods in Finite Element solvers of 3D elliptic PDEs", introducing a novel deep learning algorithm that minimizes the computational cost of the AMG method when used as a finite element solver. We show that our algorithm requires minimal changes to any existing code. The proposed Artificial Neural Network (ANN) tunes the value of the strong threshold parameter by interpreting the sparse matrix of the linear system as a gray scale image and exploiting a pooling operator to transform it into a small multi-channel image.
 
 ## Contents
