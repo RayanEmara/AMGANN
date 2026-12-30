@@ -18,6 +18,20 @@ These are small, three-step warm-started simulations. Eight local processes coll
 
 [Full simulation timings](checkpoints/warped-50k/timing.json) include loading weights, extracting features and selecting thresholds. Replay estimates exclude those costs. Each branch was timed separately. Small differences can reflect workstation noise. These measurements do not establish CUDA performance.
 
+## L4 timing study
+
+Polimi job `41198.login01` completed on 30 December 2026 at 05:15 CET. Two NVIDIA L4s measured 24-step PETSc/BoomerAMG simulations. All six thresholds completed three timed repeats for both operators on all 5,200 cases. The [GPU dataset and weights](checkpoints/warped-50k-cuda/) cover 5,000 training cases, 100 validation cases and 100 test cases. Training ran on CPU. Validation selected epoch 3 for the 50,003-parameter selector and epoch 15 for the smaller network.
+
+| Selector | Projected time saved vs warm 0.5 | Mean absolute log-cost error |
+|---|---:|---:|
+| Constant pair (0.1 velocity, 0.3 pressure) | 2.338% | — |
+| 142 parameters | 2.381% | 0.08048 |
+| 50,003 parameters | 2.239% | 0.09021 |
+
+The 50k model beat the 142-parameter model on 38 test cases, tied on four and lost on 58. Both trained on the same 5,000 cases. The [5k experiment](https://github.com/RayanEmara/AMGANN/blob/f5311a52bc5b931cda92c02502f39f97722ae118/code/navier-stokes/SCALED.md) used the first 500 training cases and the same validation and test measurements. Increasing both model and dataset size raised projected savings from 2.137% to 2.239%. This comparison cannot isolate the effect of model size.
+
+The [held-out estimates](checkpoints/warped-50k-cuda/training.json) use the geometric mean of 100 case ratios on meshes 46 and 84. Each ratio adds the change in median operator replay times to the measured warm 0.5 simulation time, then divides by that baseline. These figures exclude loading and inference. They come from one training seed and do not establish an end-to-end GPU speedup.
+
 ## Reproduce this branch
 
 From the repository root with the dependencies in `code/navier-stokes/requirements.txt` installed, use a fresh destination for each fit. The packed dataset contains the case design, timing repeats, baseline times, features and software versions.
