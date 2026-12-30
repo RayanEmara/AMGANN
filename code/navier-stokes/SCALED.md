@@ -6,6 +6,8 @@ The local [dataset and weights](checkpoints/warped-50k/) contain **5,000 trainin
 
 Training uses train-only feature scaling, shuffled batches of 256, AdamW, smooth L1 loss and seed 7. We restore the lowest validation loss after 12 epochs without improvement or 100 epochs total. The selected epoch was 14. [Training history](checkpoints/warped-50k/training.json) includes a 142-parameter comparison trained on the same cases. The NumPy export is checked against PyTorch.
 
+See the [142-parameter data study and full GPU timings up to 320×320](SMALL-SELECTOR.md) for the follow-up.
+
 ## Local PyAMG results
 
 These are small, three-step warm-started simulations. Eight local processes collected replay labels concurrently. Fresh runs used a single process, one warm-up per method and three timed rounds rotating the order. The solver checked velocity and pressure field agreement against the fixed run. Gains are one minus the geometric mean of the per-case ratios to warm 0.5. Negative values indicate a slowdown.

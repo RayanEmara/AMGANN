@@ -1,0 +1,200 @@
+{
+  "backend": "petsc-cuda",
+  "versions": {
+    "python": "3.10.12",
+    "platform": "Linux-6.8.0-155-generic-x86_64-with-glibc2.35",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "scikit_fem": "12.0.2",
+    "petsc": [
+      3,
+      22,
+      5
+    ]
+  },
+  "cases": [
+    {
+      "config": {
+        "cells": 200,
+        "dt": 1.25e-05,
+        "steps": 24,
+        "viscosity": 0.035,
+        "rtol": 1e-09,
+        "warm_start": true,
+        "wall_grading": 0.0,
+        "x_waves": 1,
+        "y_waves": 1
+      },
+      "strength": 0.28
+    },
+    {
+      "config": {
+        "cells": 320,
+        "dt": 7.8125e-06,
+        "steps": 24,
+        "viscosity": 0.23,
+        "rtol": 1e-09,
+        "warm_start": true,
+        "wall_grading": 0.0,
+        "x_waves": 1,
+        "y_waves": 1
+      },
+      "strength": 0.28
+    },
+    {
+      "config": {
+        "cells": 104,
+        "dt": 2.403846153846154e-05,
+        "steps": 24,
+        "viscosity": 0.035,
+        "rtol": 1e-09,
+        "warm_start": true,
+        "wall_grading": 0.0,
+        "x_waves": 1,
+        "y_waves": 1
+      },
+      "strength": 0.66
+    },
+    {
+      "config": {
+        "cells": 104,
+        "dt": 2.403846153846154e-05,
+        "steps": 24,
+        "viscosity": 0.23,
+        "rtol": 1e-09,
+        "warm_start": true,
+        "wall_grading": 0.0,
+        "x_waves": 1,
+        "y_waves": 1
+      },
+      "strength": 0.66
+    },
+    {
+      "config": {
+        "cells": 320,
+        "dt": 7.8125e-06,
+        "steps": 24,
+        "viscosity": 0.035,
+        "rtol": 1e-09,
+        "warm_start": true,
+        "wall_grading": 0.0,
+        "x_waves": 1,
+        "y_waves": 1
+      },
+      "strength": 0.28
+    },
+    {
+      "config": {
+        "cells": 200,
+        "dt": 1.25e-05,
+        "steps": 24,
+        "viscosity": 0.23,
+        "rtol": 1e-09,
+        "warm_start": true,
+        "wall_grading": 0.0,
+        "x_waves": 1,
+        "y_waves": 1
+      },
+      "strength": 0.28
+    },
+    {
+      "config": {
+        "cells": 200,
+        "dt": 1.25e-05,
+        "steps": 24,
+        "viscosity": 0.23,
+        "rtol": 1e-09,
+        "warm_start": true,
+        "wall_grading": 0.0,
+        "x_waves": 1,
+        "y_waves": 1
+      },
+      "strength": 0.66
+    },
+    {
+      "config": {
+        "cells": 104,
+        "dt": 2.403846153846154e-05,
+        "steps": 24,
+        "viscosity": 0.035,
+        "rtol": 1e-09,
+        "warm_start": true,
+        "wall_grading": 0.0,
+        "x_waves": 1,
+        "y_waves": 1
+      },
+      "strength": 0.28
+    },
+    {
+      "config": {
+        "cells": 200,
+        "dt": 1.25e-05,
+        "steps": 24,
+        "viscosity": 0.035,
+        "rtol": 1e-09,
+        "warm_start": true,
+        "wall_grading": 0.0,
+        "x_waves": 1,
+        "y_waves": 1
+      },
+      "strength": 0.66
+    },
+    {
+      "config": {
+        "cells": 104,
+        "dt": 2.403846153846154e-05,
+        "steps": 24,
+        "viscosity": 0.23,
+        "rtol": 1e-09,
+        "warm_start": true,
+        "wall_grading": 0.0,
+        "x_waves": 1,
+        "y_waves": 1
+      },
+      "strength": 0.28
+    },
+    {
+      "config": {
+        "cells": 320,
+        "dt": 7.8125e-06,
+        "steps": 24,
+        "viscosity": 0.035,
+        "rtol": 1e-09,
+        "warm_start": true,
+        "wall_grading": 0.0,
+        "x_waves": 1,
+        "y_waves": 1
+      },
+      "strength": 0.66
+    },
+    {
+      "config": {
+        "cells": 320,
+        "dt": 7.8125e-06,
+        "steps": 24,
+        "viscosity": 0.23,
+        "rtol": 1e-09,
+        "warm_start": true,
+        "wall_grading": 0.0,
+        "x_waves": 1,
+        "y_waves": 1
+      },
+      "strength": 0.66
+    }
+  ],
+  "allocation": "41242.login01",
+  "image": "0fec5b2e916fa0e0f117423b9d2afe7eb313a5bec3d9d5dce04e4bd0fce4bea4",
+  "seed": 81355,
+  "sha256": {
+    "train500": "7f8b44aa3d001f18367a17f1dea397e5453089c3020e8174cfb7325afbb18d7c",
+    "train5000": "e74d8c3d70dad37c044ba06f575d7ecb57877cab7a7cb600b4910ed4b6fb502f"
+  },
+  "arms": [
+    "fixed",
+    "constant",
+    "train500",
+    "train5000"
+  ],
+  "rounds": 4,
+  "metric": "One warm-up then four balanced rounds. Equal-case geometric mean of median full wall time ratios."
+}

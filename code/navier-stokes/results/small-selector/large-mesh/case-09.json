@@ -1,0 +1,1189 @@
+{
+  "index": 9,
+  "case": {
+    "config": {
+      "cells": 104,
+      "dt": 2.403846153846154e-05,
+      "steps": 24,
+      "viscosity": 0.23,
+      "rtol": 1e-09,
+      "warm_start": true,
+      "wall_grading": 0.0,
+      "x_waves": 1,
+      "y_waves": 1
+    },
+    "strength": 0.28
+  },
+  "warmup": {
+    "order": [
+      "fixed",
+      "constant",
+      "train500",
+      "train5000"
+    ],
+    "runs": {
+      "fixed": {
+        "seconds": 2.860569284996018,
+        "geometry": {
+          "minimum_determinant": 0.9904138689995399,
+          "minimum_singular_bound": 0.9064119288356942,
+          "p90_condition_bound": 1.195905944747685
+        },
+        "cfl_bound": 0.04901192392095947,
+        "linear": {
+          "velocity": {
+            "matrix_type": "seqaijcusparse",
+            "vector_type": "seqcuda",
+            "preconditioner": "hypre",
+            "theta": 0.5,
+            "setup_seconds": 0.033665375085547566,
+            "solve_seconds": 0.11487263394519687,
+            "solves": 48,
+            "iterations": 105,
+            "max_relative_residual": 9.964503236996583e-10
+          },
+          "pressure": {
+            "matrix_type": "seqaijcusparse",
+            "vector_type": "seqcuda",
+            "preconditioner": "hypre",
+            "theta": 0.5,
+            "setup_seconds": 0.028935319045558572,
+            "solve_seconds": 0.19866145960986614,
+            "solves": 25,
+            "iterations": 222,
+            "max_relative_residual": 9.672022576817964e-10
+          }
+        },
+        "selection_seconds": {
+          "velocity": 5.662906914949417e-06,
+          "pressure": 9.6089206635952e-06
+        },
+        "final_diagnostics": {
+          "step": 24,
+          "cfl": 0.03139585059783536,
+          "time": 0.0005769230769230769,
+          "velocity_l2_error": 8.415617641509668e-06,
+          "pressure_l2_error": 0.0006787206748615116,
+          "weak_divergence": 1.030242498617622e-15,
+          "divergence_l2": 0.0009958040616974261,
+          "kinetic_energy": 1.8484167612768858
+        },
+        "pair": [
+          0.5,
+          0.5
+        ],
+        "field_differences": {
+          "u": 0.0,
+          "v": 0.0,
+          "p": 0.0
+        }
+      },
+      "constant": {
+        "seconds": 2.810640821000561,
+        "geometry": {
+          "minimum_determinant": 0.9904138689995399,
+          "minimum_singular_bound": 0.9064119288356942,
+          "p90_condition_bound": 1.195905944747685
+        },
+        "cfl_bound": 0.04901192392095947,
+        "linear": {
+          "velocity": {
+            "matrix_type": "seqaijcusparse",
+            "vector_type": "seqcuda",
+            "preconditioner": "hypre",
+            "theta": 0.1,
+            "setup_seconds": 0.0335039971396327,
+            "solve_seconds": 0.08966152253560722,
+            "solves": 48,
+            "iterations": 104,
+            "max_relative_residual": 9.74678512139856e-10
+          },
+          "pressure": {
+            "matrix_type": "seqaijcusparse",
+            "vector_type": "seqcuda",
+            "preconditioner": "hypre",
+            "theta": 0.3,
+            "setup_seconds": 0.027941560838371515,
+            "solve_seconds": 0.17843010905198753,
+            "solves": 25,
+            "iterations": 234,
+            "max_relative_residual": 9.243314213389014e-10
+          }
+        },
+        "selection_seconds": {
+          "velocity": 9.058043360710144e-06,
+          "pressure": 1.1999160051345825e-05
+        },
+        "final_diagnostics": {
+          "step": 24,
+          "cfl": 0.03139585060099595,
+          "time": 0.0005769230769230769,
+          "velocity_l2_error": 8.414905202521996e-06,
+          "pressure_l2_error": 0.0006788228385508486,
+          "weak_divergence": 1.8895260013486166e-15,
+          "divergence_l2": 0.0009958033835596046,
+          "kinetic_energy": 1.8484167611474966
+        },
+        "pair": [
+          0.1,
+          0.3
+        ],
+        "field_differences": {
+          "u": 3.409402479781498e-08,
+          "v": 3.095274864195474e-08,
+          "p": 1.0710360106580552e-06
+        }
+      },
+      "train500": {
+        "seconds": 2.8438372670207173,
+        "geometry": {
+          "minimum_determinant": 0.9904138689995399,
+          "minimum_singular_bound": 0.9064119288356942,
+          "p90_condition_bound": 1.195905944747685
+        },
+        "cfl_bound": 0.04901192392095947,
+        "linear": {
+          "velocity": {
+            "matrix_type": "seqaijcusparse",
+            "vector_type": "seqcuda",
+            "preconditioner": "hypre",
+            "theta": 0.025,
+            "setup_seconds": 0.03721418417990208,
+            "solve_seconds": 0.09968582564033568,
+            "solves": 48,
+            "iterations": 104,
+            "max_relative_residual": 9.83314714099309e-10
+          },
+          "pressure": {
+            "matrix_type": "seqaijcusparse",
+            "vector_type": "seqcuda",
+            "preconditioner": "hypre",
+            "theta": 0.3,
+            "setup_seconds": 0.026611234061419964,
+            "solve_seconds": 0.17635871237143874,
+            "solves": 25,
+            "iterations": 230,
+            "max_relative_residual": 9.466095488880908e-10
+          }
+        },
+        "selection_seconds": {
+          "velocity": 0.0004218171816319227,
+          "pressure": 0.000566605944186449
+        },
+        "final_diagnostics": {
+          "step": 24,
+          "cfl": 0.03139585059850298,
+          "time": 0.0005769230769230769,
+          "velocity_l2_error": 8.414916663502658e-06,
+          "pressure_l2_error": 0.0006785892991661029,
+          "weak_divergence": 1.5438478319017344e-15,
+          "divergence_l2": 0.0009958034082193446,
+          "kinetic_energy": 1.8484167609065654
+        },
+        "pair": [
+          0.025,
+          0.3
+        ],
+        "field_differences": {
+          "u": 3.5619133642583733e-08,
+          "v": 2.7274698971568867e-08,
+          "p": 7.202254339588876e-07
+        }
+      },
+      "train5000": {
+        "seconds": 2.8309517158195376,
+        "geometry": {
+          "minimum_determinant": 0.9904138689995399,
+          "minimum_singular_bound": 0.9064119288356942,
+          "p90_condition_bound": 1.195905944747685
+        },
+        "cfl_bound": 0.04901192392095947,
+        "linear": {
+          "velocity": {
+            "matrix_type": "seqaijcusparse",
+            "vector_type": "seqcuda",
+            "preconditioner": "hypre",
+            "theta": 0.1,
+            "setup_seconds": 0.035026723984628916,
+            "solve_seconds": 0.10195564548484981,
+            "solves": 48,
+            "iterations": 104,
+            "max_relative_residual": 9.818768395526875e-10
+          },
+          "pressure": {
+            "matrix_type": "seqaijcusparse",
+            "vector_type": "seqcuda",
+            "preconditioner": "hypre",
+            "theta": 0.3,
+            "setup_seconds": 0.027539297007024288,
+            "solve_seconds": 0.17987850937061012,
+            "solves": 25,
+            "iterations": 237,
+            "max_relative_residual": 9.39025371383078e-10
+          }
+        },
+        "selection_seconds": {
+          "velocity": 0.0004212919156998396,
+          "pressure": 0.0005532060749828815
+        },
+        "final_diagnostics": {
+          "step": 24,
+          "cfl": 0.031395850602219395,
+          "time": 0.0005769230769230769,
+          "velocity_l2_error": 8.414893078422397e-06,
+          "pressure_l2_error": 0.0006787798125687967,
+          "weak_divergence": 1.8798211737015176e-15,
+          "divergence_l2": 0.0009958033904759129,
+          "kinetic_energy": 1.848416761162317
+        },
+        "pair": [
+          0.1,
+          0.3
+        ],
+        "field_differences": {
+          "u": 3.260248784830999e-08,
+          "v": 3.17541625771689e-08,
+          "p": 8.129487933938861e-07
+        }
+      }
+    }
+  },
+  "rounds": [
+    {
+      "order": [
+        "constant",
+        "train5000",
+        "fixed",
+        "train500"
+      ],
+      "runs": {
+        "constant": {
+          "seconds": 2.835934772854671,
+          "geometry": {
+            "minimum_determinant": 0.9904138689995399,
+            "minimum_singular_bound": 0.9064119288356942,
+            "p90_condition_bound": 1.195905944747685
+          },
+          "cfl_bound": 0.04901192392095947,
+          "linear": {
+            "velocity": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.1,
+              "setup_seconds": 0.03246267302893102,
+              "solve_seconds": 0.10198232834227383,
+              "solves": 48,
+              "iterations": 104,
+              "max_relative_residual": 9.7897125323658e-10
+            },
+            "pressure": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.3,
+              "setup_seconds": 0.026491372846066952,
+              "solve_seconds": 0.18795103998854756,
+              "solves": 25,
+              "iterations": 239,
+              "max_relative_residual": 9.826453728288377e-10
+            }
+          },
+          "selection_seconds": {
+            "velocity": 9.02707688510418e-06,
+            "pressure": 1.1208001524209976e-05
+          },
+          "final_diagnostics": {
+            "step": 24,
+            "cfl": 0.03139585060338115,
+            "time": 0.0005769230769230769,
+            "velocity_l2_error": 8.414922906846646e-06,
+            "pressure_l2_error": 0.0006788069370975828,
+            "weak_divergence": 2.2413860317285574e-15,
+            "divergence_l2": 0.0009958033828548285,
+            "kinetic_energy": 1.8484167611688762
+          },
+          "pair": [
+            0.1,
+            0.3
+          ],
+          "field_differences": {
+            "u": 3.167822829053257e-08,
+            "v": 3.201234538563469e-08,
+            "p": 7.791681682078888e-07
+          }
+        },
+        "train5000": {
+          "seconds": 2.808868323918432,
+          "geometry": {
+            "minimum_determinant": 0.9904138689995399,
+            "minimum_singular_bound": 0.9064119288356942,
+            "p90_condition_bound": 1.195905944747685
+          },
+          "cfl_bound": 0.04901192392095947,
+          "linear": {
+            "velocity": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.1,
+              "setup_seconds": 0.031723531894385815,
+              "solve_seconds": 0.09229458007030189,
+              "solves": 48,
+              "iterations": 104,
+              "max_relative_residual": 9.83263946986751e-10
+            },
+            "pressure": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.3,
+              "setup_seconds": 0.02572836703620851,
+              "solve_seconds": 0.18038798053748906,
+              "solves": 25,
+              "iterations": 233,
+              "max_relative_residual": 9.698511243038405e-10
+            }
+          },
+          "selection_seconds": {
+            "velocity": 0.00043145217932760715,
+            "pressure": 0.0005689121317118406
+          },
+          "final_diagnostics": {
+            "step": 24,
+            "cfl": 0.03139585060746888,
+            "time": 0.0005769230769230769,
+            "velocity_l2_error": 8.414942570910254e-06,
+            "pressure_l2_error": 0.0006788115216829141,
+            "weak_divergence": 1.7613270852725817e-15,
+            "divergence_l2": 0.0009958034048179714,
+            "kinetic_energy": 1.8484167611911821
+          },
+          "pair": [
+            0.1,
+            0.3
+          ],
+          "field_differences": {
+            "u": 3.648699178904202e-08,
+            "v": 2.9545038693346015e-08,
+            "p": 6.764184408147855e-07
+          }
+        },
+        "fixed": {
+          "seconds": 2.8550506189931184,
+          "geometry": {
+            "minimum_determinant": 0.9904138689995399,
+            "minimum_singular_bound": 0.9064119288356942,
+            "p90_condition_bound": 1.195905944747685
+          },
+          "cfl_bound": 0.04901192392095947,
+          "linear": {
+            "velocity": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.5,
+              "setup_seconds": 0.03301335917785764,
+              "solve_seconds": 0.11130844289436936,
+              "solves": 48,
+              "iterations": 105,
+              "max_relative_residual": 9.989181298908378e-10
+            },
+            "pressure": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.5,
+              "setup_seconds": 0.030311587965115905,
+              "solve_seconds": 0.2205067533068359,
+              "solves": 25,
+              "iterations": 251,
+              "max_relative_residual": 8.661230048309586e-10
+            }
+          },
+          "selection_seconds": {
+            "velocity": 5.520880222320557e-06,
+            "pressure": 7.817056030035019e-06
+          },
+          "final_diagnostics": {
+            "step": 24,
+            "cfl": 0.0313958505927258,
+            "time": 0.0005769230769230769,
+            "velocity_l2_error": 8.415691972183173e-06,
+            "pressure_l2_error": 0.0006787159012539879,
+            "weak_divergence": 1.1627297385501428e-15,
+            "divergence_l2": 0.000995804062196894,
+            "kinetic_energy": 1.8484167607798383
+          },
+          "pair": [
+            0.5,
+            0.5
+          ],
+          "field_differences": {
+            "u": 0.0,
+            "v": 0.0,
+            "p": 0.0
+          }
+        },
+        "train500": {
+          "seconds": 2.8253061710856855,
+          "geometry": {
+            "minimum_determinant": 0.9904138689995399,
+            "minimum_singular_bound": 0.9064119288356942,
+            "p90_condition_bound": 1.195905944747685
+          },
+          "cfl_bound": 0.04901192392095947,
+          "linear": {
+            "velocity": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.025,
+              "setup_seconds": 0.0372511618770659,
+              "solve_seconds": 0.09884416684508324,
+              "solves": 48,
+              "iterations": 104,
+              "max_relative_residual": 9.972419017083291e-10
+            },
+            "pressure": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.3,
+              "setup_seconds": 0.025899617932736874,
+              "solve_seconds": 0.16983488574624062,
+              "solves": 25,
+              "iterations": 223,
+              "max_relative_residual": 9.912801534800175e-10
+            }
+          },
+          "selection_seconds": {
+            "velocity": 0.0004246579483151436,
+            "pressure": 0.0005780542269349098
+          },
+          "final_diagnostics": {
+            "step": 24,
+            "cfl": 0.03139585060489528,
+            "time": 0.0005769230769230769,
+            "velocity_l2_error": 8.41491143943171e-06,
+            "pressure_l2_error": 0.0006786161168222219,
+            "weak_divergence": 1.1381364714550017e-15,
+            "divergence_l2": 0.0009958034110538387,
+            "kinetic_energy": 1.8484167610275901
+          },
+          "pair": [
+            0.025,
+            0.3
+          ],
+          "field_differences": {
+            "u": 3.3863342158158005e-08,
+            "v": 3.1409886358524375e-08,
+            "p": 7.951717875265274e-07
+          }
+        }
+      }
+    },
+    {
+      "order": [
+        "fixed",
+        "constant",
+        "train500",
+        "train5000"
+      ],
+      "runs": {
+        "fixed": {
+          "seconds": 2.877884490881115,
+          "geometry": {
+            "minimum_determinant": 0.9904138689995399,
+            "minimum_singular_bound": 0.9064119288356942,
+            "p90_condition_bound": 1.195905944747685
+          },
+          "cfl_bound": 0.04901192392095947,
+          "linear": {
+            "velocity": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.5,
+              "setup_seconds": 0.03258888190612197,
+              "solve_seconds": 0.11271602055057883,
+              "solves": 48,
+              "iterations": 106,
+              "max_relative_residual": 9.854949338775476e-10
+            },
+            "pressure": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.5,
+              "setup_seconds": 0.030976436100900173,
+              "solve_seconds": 0.21651813783682883,
+              "solves": 25,
+              "iterations": 247,
+              "max_relative_residual": 9.888480859879068e-10
+            }
+          },
+          "selection_seconds": {
+            "velocity": 5.582813173532486e-06,
+            "pressure": 6.963964551687241e-06
+          },
+          "final_diagnostics": {
+            "step": 24,
+            "cfl": 0.03139585059548375,
+            "time": 0.0005769230769230769,
+            "velocity_l2_error": 8.415698644629828e-06,
+            "pressure_l2_error": 0.0006787131286590405,
+            "weak_divergence": 8.837162454247971e-16,
+            "divergence_l2": 0.0009958040612458975,
+            "kinetic_energy": 1.848416760793019
+          },
+          "pair": [
+            0.5,
+            0.5
+          ],
+          "field_differences": {
+            "u": 0.0,
+            "v": 0.0,
+            "p": 0.0
+          }
+        },
+        "constant": {
+          "seconds": 2.819414380006492,
+          "geometry": {
+            "minimum_determinant": 0.9904138689995399,
+            "minimum_singular_bound": 0.9064119288356942,
+            "p90_condition_bound": 1.195905944747685
+          },
+          "cfl_bound": 0.04901192392095947,
+          "linear": {
+            "velocity": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.1,
+              "setup_seconds": 0.03340165107510984,
+              "solve_seconds": 0.09741875668987632,
+              "solves": 48,
+              "iterations": 104,
+              "max_relative_residual": 9.878271510851237e-10
+            },
+            "pressure": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.3,
+              "setup_seconds": 0.027696950128301978,
+              "solve_seconds": 0.1857200670056045,
+              "solves": 25,
+              "iterations": 238,
+              "max_relative_residual": 9.767310511141007e-10
+            }
+          },
+          "selection_seconds": {
+            "velocity": 8.219853043556213e-06,
+            "pressure": 1.1974014341831207e-05
+          },
+          "final_diagnostics": {
+            "step": 24,
+            "cfl": 0.03139585060439856,
+            "time": 0.0005769230769230769,
+            "velocity_l2_error": 8.414905945084185e-06,
+            "pressure_l2_error": 0.0006788342430849633,
+            "weak_divergence": 6.389967349915062e-16,
+            "divergence_l2": 0.0009958033889479322,
+            "kinetic_energy": 1.84841676120375
+          },
+          "pair": [
+            0.1,
+            0.3
+          ],
+          "field_differences": {
+            "u": 3.1869953620589087e-08,
+            "v": 3.4819029964827664e-08,
+            "p": 7.745436924055937e-07
+          }
+        },
+        "train500": {
+          "seconds": 2.840336491120979,
+          "geometry": {
+            "minimum_determinant": 0.9904138689995399,
+            "minimum_singular_bound": 0.9064119288356942,
+            "p90_condition_bound": 1.195905944747685
+          },
+          "cfl_bound": 0.04901192392095947,
+          "linear": {
+            "velocity": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.025,
+              "setup_seconds": 0.03723754407837987,
+              "solve_seconds": 0.10114064789377153,
+              "solves": 48,
+              "iterations": 105,
+              "max_relative_residual": 9.918849029827684e-10
+            },
+            "pressure": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.3,
+              "setup_seconds": 0.026331129018217325,
+              "solve_seconds": 0.19316147430799901,
+              "solves": 25,
+              "iterations": 240,
+              "max_relative_residual": 8.981946961564469e-10
+            }
+          },
+          "selection_seconds": {
+            "velocity": 0.00043670111335814,
+            "pressure": 0.0005591691005975008
+          },
+          "final_diagnostics": {
+            "step": 24,
+            "cfl": 0.03139585060192445,
+            "time": 0.0005769230769230769,
+            "velocity_l2_error": 8.414949777588555e-06,
+            "pressure_l2_error": 0.0006786471590489038,
+            "weak_divergence": 7.868511549428338e-16,
+            "divergence_l2": 0.0009958034095858047,
+            "kinetic_energy": 1.848416760921717
+          },
+          "pair": [
+            0.025,
+            0.3
+          ],
+          "field_differences": {
+            "u": 3.176841484320292e-08,
+            "v": 3.585391208926758e-08,
+            "p": 7.890448275871265e-07
+          }
+        },
+        "train5000": {
+          "seconds": 2.8030668220017105,
+          "geometry": {
+            "minimum_determinant": 0.9904138689995399,
+            "minimum_singular_bound": 0.9064119288356942,
+            "p90_condition_bound": 1.195905944747685
+          },
+          "cfl_bound": 0.04901192392095947,
+          "linear": {
+            "velocity": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.1,
+              "setup_seconds": 0.033526508836075664,
+              "solve_seconds": 0.09443262033164501,
+              "solves": 48,
+              "iterations": 104,
+              "max_relative_residual": 9.840847833602045e-10
+            },
+            "pressure": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.3,
+              "setup_seconds": 0.026805814122781157,
+              "solve_seconds": 0.17203159257769585,
+              "solves": 25,
+              "iterations": 229,
+              "max_relative_residual": 9.721531859449368e-10
+            }
+          },
+          "selection_seconds": {
+            "velocity": 0.0004231850616633892,
+            "pressure": 0.0005783881060779095
+          },
+          "final_diagnostics": {
+            "step": 24,
+            "cfl": 0.03139585059927504,
+            "time": 0.0005769230769230769,
+            "velocity_l2_error": 8.41490518847324e-06,
+            "pressure_l2_error": 0.0006788276255197272,
+            "weak_divergence": 1.4061994471067652e-15,
+            "divergence_l2": 0.000995803402402319,
+            "kinetic_energy": 1.8484167611895044
+          },
+          "pair": [
+            0.1,
+            0.3
+          ],
+          "field_differences": {
+            "u": 3.3208105265636334e-08,
+            "v": 3.2693090512569967e-08,
+            "p": 7.732748947830714e-07
+          }
+        }
+      }
+    },
+    {
+      "order": [
+        "train500",
+        "fixed",
+        "train5000",
+        "constant"
+      ],
+      "runs": {
+        "train500": {
+          "seconds": 2.82879453105852,
+          "geometry": {
+            "minimum_determinant": 0.9904138689995399,
+            "minimum_singular_bound": 0.9064119288356942,
+            "p90_condition_bound": 1.195905944747685
+          },
+          "cfl_bound": 0.04901192392095947,
+          "linear": {
+            "velocity": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.025,
+              "setup_seconds": 0.03784026112407446,
+              "solve_seconds": 0.09499776922166348,
+              "solves": 48,
+              "iterations": 104,
+              "max_relative_residual": 9.853347206003339e-10
+            },
+            "pressure": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.3,
+              "setup_seconds": 0.026493552140891552,
+              "solve_seconds": 0.18079132470302284,
+              "solves": 25,
+              "iterations": 232,
+              "max_relative_residual": 9.826091804987385e-10
+            }
+          },
+          "selection_seconds": {
+            "velocity": 0.0004177538212388754,
+            "pressure": 0.0005624140612781048
+          },
+          "final_diagnostics": {
+            "step": 24,
+            "cfl": 0.03139585059937874,
+            "time": 0.0005769230769230769,
+            "velocity_l2_error": 8.414922194721484e-06,
+            "pressure_l2_error": 0.0006785876864107314,
+            "weak_divergence": 1.7185207855084769e-15,
+            "divergence_l2": 0.000995803402336769,
+            "kinetic_energy": 1.848416760976366
+          },
+          "pair": [
+            0.025,
+            0.3
+          ],
+          "field_differences": {
+            "u": 3.01885303977123e-08,
+            "v": 3.0363663472421365e-08,
+            "p": 9.081994103432578e-07
+          }
+        },
+        "fixed": {
+          "seconds": 2.87194377114065,
+          "geometry": {
+            "minimum_determinant": 0.9904138689995399,
+            "minimum_singular_bound": 0.9064119288356942,
+            "p90_condition_bound": 1.195905944747685
+          },
+          "cfl_bound": 0.04901192392095947,
+          "linear": {
+            "velocity": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.5,
+              "setup_seconds": 0.03225756390020251,
+              "solve_seconds": 0.10950784967280924,
+              "solves": 48,
+              "iterations": 105,
+              "max_relative_residual": 9.950914353753613e-10
+            },
+            "pressure": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.5,
+              "setup_seconds": 0.03123817779123783,
+              "solve_seconds": 0.22043083747848868,
+              "solves": 25,
+              "iterations": 246,
+              "max_relative_residual": 9.969079418653557e-10
+            }
+          },
+          "selection_seconds": {
+            "velocity": 6.221001967787743e-06,
+            "pressure": 9.27504152059555e-06
+          },
+          "final_diagnostics": {
+            "step": 24,
+            "cfl": 0.031395850597973854,
+            "time": 0.0005769230769230769,
+            "velocity_l2_error": 8.415622943989732e-06,
+            "pressure_l2_error": 0.0006787225012442528,
+            "weak_divergence": 8.97382074515059e-16,
+            "divergence_l2": 0.0009958040575921902,
+            "kinetic_energy": 1.8484167613011484
+          },
+          "pair": [
+            0.5,
+            0.5
+          ],
+          "field_differences": {
+            "u": 0.0,
+            "v": 0.0,
+            "p": 0.0
+          }
+        },
+        "train5000": {
+          "seconds": 2.8288996228948236,
+          "geometry": {
+            "minimum_determinant": 0.9904138689995399,
+            "minimum_singular_bound": 0.9064119288356942,
+            "p90_condition_bound": 1.195905944747685
+          },
+          "cfl_bound": 0.04901192392095947,
+          "linear": {
+            "velocity": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.1,
+              "setup_seconds": 0.03344206721521914,
+              "solve_seconds": 0.09316397155635059,
+              "solves": 48,
+              "iterations": 104,
+              "max_relative_residual": 9.851047648794687e-10
+            },
+            "pressure": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.3,
+              "setup_seconds": 0.028079543029889464,
+              "solve_seconds": 0.19248573947697878,
+              "solves": 25,
+              "iterations": 237,
+              "max_relative_residual": 9.527236102937262e-10
+            }
+          },
+          "selection_seconds": {
+            "velocity": 0.00041731400415301323,
+            "pressure": 0.0005510810296982527
+          },
+          "final_diagnostics": {
+            "step": 24,
+            "cfl": 0.03139585059919859,
+            "time": 0.0005769230769230769,
+            "velocity_l2_error": 8.414915807268864e-06,
+            "pressure_l2_error": 0.0006787902614993265,
+            "weak_divergence": 2.091360619207508e-15,
+            "divergence_l2": 0.0009958034066312308,
+            "kinetic_energy": 1.8484167611153872
+          },
+          "pair": [
+            0.1,
+            0.3
+          ],
+          "field_differences": {
+            "u": 3.115802688080649e-08,
+            "v": 3.6096343081215565e-08,
+            "p": 8.276571697996005e-07
+          }
+        },
+        "constant": {
+          "seconds": 2.831580983940512,
+          "geometry": {
+            "minimum_determinant": 0.9904138689995399,
+            "minimum_singular_bound": 0.9064119288356942,
+            "p90_condition_bound": 1.195905944747685
+          },
+          "cfl_bound": 0.04901192392095947,
+          "linear": {
+            "velocity": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.1,
+              "setup_seconds": 0.03292082203552127,
+              "solve_seconds": 0.09147798432968557,
+              "solves": 48,
+              "iterations": 104,
+              "max_relative_residual": 9.835845724016361e-10
+            },
+            "pressure": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.3,
+              "setup_seconds": 0.0288743048440665,
+              "solve_seconds": 0.1892847423441708,
+              "solves": 25,
+              "iterations": 232,
+              "max_relative_residual": 9.325781028260918e-10
+            }
+          },
+          "selection_seconds": {
+            "velocity": 8.301809430122375e-06,
+            "pressure": 1.2420117855072021e-05
+          },
+          "final_diagnostics": {
+            "step": 24,
+            "cfl": 0.031395850600058076,
+            "time": 0.0005769230769230769,
+            "velocity_l2_error": 8.41489683766616e-06,
+            "pressure_l2_error": 0.0006788309265382307,
+            "weak_divergence": 1.819423442037433e-15,
+            "divergence_l2": 0.000995803399212012,
+            "kinetic_energy": 1.8484167611670808
+          },
+          "pair": [
+            0.1,
+            0.3
+          ],
+          "field_differences": {
+            "u": 3.025982245330461e-08,
+            "v": 3.74393102353654e-08,
+            "p": 8.47915168300517e-07
+          }
+        }
+      }
+    },
+    {
+      "order": [
+        "train5000",
+        "train500",
+        "constant",
+        "fixed"
+      ],
+      "runs": {
+        "train5000": {
+          "seconds": 2.828048408962786,
+          "geometry": {
+            "minimum_determinant": 0.9904138689995399,
+            "minimum_singular_bound": 0.9064119288356942,
+            "p90_condition_bound": 1.195905944747685
+          },
+          "cfl_bound": 0.04901192392095947,
+          "linear": {
+            "velocity": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.1,
+              "setup_seconds": 0.03178768511861563,
+              "solve_seconds": 0.09504548576660454,
+              "solves": 48,
+              "iterations": 104,
+              "max_relative_residual": 9.832377343302128e-10
+            },
+            "pressure": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.3,
+              "setup_seconds": 0.026750887976959348,
+              "solve_seconds": 0.18953624088317156,
+              "solves": 25,
+              "iterations": 241,
+              "max_relative_residual": 9.952539750005741e-10
+            }
+          },
+          "selection_seconds": {
+            "velocity": 0.00042632780969142914,
+            "pressure": 0.0005799061618745327
+          },
+          "final_diagnostics": {
+            "step": 24,
+            "cfl": 0.03139585059889551,
+            "time": 0.0005769230769230769,
+            "velocity_l2_error": 8.414904725226523e-06,
+            "pressure_l2_error": 0.000678822788587318,
+            "weak_divergence": 6.921673625722338e-16,
+            "divergence_l2": 0.0009958034037344102,
+            "kinetic_energy": 1.8484167611600735
+          },
+          "pair": [
+            0.1,
+            0.3
+          ],
+          "field_differences": {
+            "u": 3.248804050781651e-08,
+            "v": 3.247322769017735e-08,
+            "p": 8.988172230939284e-07
+          }
+        },
+        "train500": {
+          "seconds": 2.8382332548499107,
+          "geometry": {
+            "minimum_determinant": 0.9904138689995399,
+            "minimum_singular_bound": 0.9064119288356942,
+            "p90_condition_bound": 1.195905944747685
+          },
+          "cfl_bound": 0.04901192392095947,
+          "linear": {
+            "velocity": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.025,
+              "setup_seconds": 0.03523025079630315,
+              "solve_seconds": 0.09562528412789106,
+              "solves": 48,
+              "iterations": 104,
+              "max_relative_residual": 9.905781829937201e-10
+            },
+            "pressure": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.3,
+              "setup_seconds": 0.026663687080144882,
+              "solve_seconds": 0.19012648216448724,
+              "solves": 25,
+              "iterations": 230,
+              "max_relative_residual": 9.418447289458196e-10
+            }
+          },
+          "selection_seconds": {
+            "velocity": 0.00042617786675691605,
+            "pressure": 0.0005210028029978275
+          },
+          "final_diagnostics": {
+            "step": 24,
+            "cfl": 0.03139585060353485,
+            "time": 0.0005769230769230769,
+            "velocity_l2_error": 8.414838003034069e-06,
+            "pressure_l2_error": 0.0006786126898304714,
+            "weak_divergence": 1.5599063682716795e-15,
+            "divergence_l2": 0.0009958034074441827,
+            "kinetic_energy": 1.8484167609402744
+          },
+          "pair": [
+            0.025,
+            0.3
+          ],
+          "field_differences": {
+            "u": 3.3234955176819625e-08,
+            "v": 3.4005678217763347e-08,
+            "p": 7.612120411781831e-07
+          }
+        },
+        "constant": {
+          "seconds": 2.838794755982235,
+          "geometry": {
+            "minimum_determinant": 0.9904138689995399,
+            "minimum_singular_bound": 0.9064119288356942,
+            "p90_condition_bound": 1.195905944747685
+          },
+          "cfl_bound": 0.04901192392095947,
+          "linear": {
+            "velocity": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.1,
+              "setup_seconds": 0.0330220649484545,
+              "solve_seconds": 0.09993080724962056,
+              "solves": 48,
+              "iterations": 104,
+              "max_relative_residual": 9.808266760461026e-10
+            },
+            "pressure": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.3,
+              "setup_seconds": 0.029444036073982716,
+              "solve_seconds": 0.18360849493183196,
+              "solves": 25,
+              "iterations": 239,
+              "max_relative_residual": 9.878021523131422e-10
+            }
+          },
+          "selection_seconds": {
+            "velocity": 9.446870535612106e-06,
+            "pressure": 1.0532094165682793e-05
+          },
+          "final_diagnostics": {
+            "step": 24,
+            "cfl": 0.03139585060037121,
+            "time": 0.0005769230769230769,
+            "velocity_l2_error": 8.414905003626941e-06,
+            "pressure_l2_error": 0.00067880897546736,
+            "weak_divergence": 2.238838000855341e-15,
+            "divergence_l2": 0.0009958033854648755,
+            "kinetic_energy": 1.8484167611770395
+          },
+          "pair": [
+            0.1,
+            0.3
+          ],
+          "field_differences": {
+            "u": 3.363292469527046e-08,
+            "v": 3.380616150905347e-08,
+            "p": 9.122789850213309e-07
+          }
+        },
+        "fixed": {
+          "seconds": 2.874474960844964,
+          "geometry": {
+            "minimum_determinant": 0.9904138689995399,
+            "minimum_singular_bound": 0.9064119288356942,
+            "p90_condition_bound": 1.195905944747685
+          },
+          "cfl_bound": 0.04901192392095947,
+          "linear": {
+            "velocity": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.5,
+              "setup_seconds": 0.03324828785844147,
+              "solve_seconds": 0.11061357171274722,
+              "solves": 48,
+              "iterations": 106,
+              "max_relative_residual": 9.845426061070068e-10
+            },
+            "pressure": {
+              "matrix_type": "seqaijcusparse",
+              "vector_type": "seqcuda",
+              "preconditioner": "hypre",
+              "theta": 0.5,
+              "setup_seconds": 0.030964511213824153,
+              "solve_seconds": 0.21795011823996902,
+              "solves": 25,
+              "iterations": 246,
+              "max_relative_residual": 9.889338879863284e-10
+            }
+          },
+          "selection_seconds": {
+            "velocity": 5.739973857998848e-06,
+            "pressure": 8.37305560708046e-06
+          },
+          "final_diagnostics": {
+            "step": 24,
+            "cfl": 0.031395850595374954,
+            "time": 0.0005769230769230769,
+            "velocity_l2_error": 8.415705446160109e-06,
+            "pressure_l2_error": 0.0006787185395178102,
+            "weak_divergence": 9.021648774711994e-16,
+            "divergence_l2": 0.000995804060439506,
+            "kinetic_energy": 1.8484167607995554
+          },
+          "pair": [
+            0.5,
+            0.5
+          ],
+          "field_differences": {
+            "u": 0.0,
+            "v": 0.0,
+            "p": 0.0
+          }
+        }
+      }
+    }
+  ]
+}
